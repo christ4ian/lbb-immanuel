@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftaran Try Out & Kelas Online - LBB Immanuel</title>
+    <meta name="description" content="Formulir pendaftaran resmi Try Out dan Kelas Bimbingan Belajar LBB Immanuel Malang. Silakan pilih jalur Gratis atau Berbayar untuk mendaftarkan diri.">
+    
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <!-- JS Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="brand">
+                <i class="fa-solid fa-graduation-cap"></i> LBB <span>Immanuel</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="kelas-online.html" class="nav-link">Kelas Online</a></li>
+                <li><a href="daftar-to.html" class="nav-link active">Pendaftaran TO</a></li>
+                <li><a href="blog/index.html" class="nav-link">Blog & Soal</a></li>
+                <li><a href="daftar-to.html" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">Daftar Sekarang</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Form Container Section -->
+    <main class="container">
+        <div class="cbt-form-container">
+            <!-- 1. Screen Loading -->
+            <div id="layar-loading" style="text-align: center; padding: 40px 20px;">
+                <i class="fa-solid fa-spinner fa-spin" style="font-size: 3rem; color: var(--primary); margin-bottom: 15px;"></i>
+                <h3 style="color: var(--text-main);">Memuat Formulir Pendaftaran...</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 5px;">Menghubungkan ke server data LBB Immanuel</p>
+            </div>
+
+            <!-- 2. Screen Closed -->
+            <div id="layar-tutup" style="display: none; text-align: center; padding: 40px 20px;">
+                <i class="fa-solid fa-calendar-xmark" style="font-size: 4rem; color: var(--error); margin-bottom: 20px;"></i>
+                <h2 style="margin-top: 0; color: var(--text-main);" id="judul-tutup">Pendaftaran Ditutup</h2>
+                <p style="line-height: 1.6; color: var(--text-muted);" id="pesan-tutup">Mohon maaf, saat ini tidak ada pendaftaran event try out yang sedang aktif.</p>
+            </div>
+
+            <!-- 3. Screen Form -->
+            <div id="layar-form" style="display: none;">
+                <!-- Step 1: Choose Pathway -->
+                <div id="step-1">
+                    <div class="alert-info">
+                        <strong>Petunjuk Umum Pendaftaran:</strong>
+                        <ol style="margin-bottom: 0px; margin-top: 8px; padding-left: 20px; font-size: 0.9rem;">
+                            <li>Try Out OSN terdiri atas Matematika dan IPA (SD &amp; SMP) serta program sekolah umum.</li>
+                            <li>Pengerjaan soal bersifat fleksibel dalam rentang waktu event yang disetel.</li>
+                            <li>Skor langsung muncul setelah selesai pengerjaan, pembahasan &amp; ranking menyusul.</li>
+                        </ol>
+                    </div>
+
+
+                </div>
+
+                <!-- Registration Form Input Elements -->
+                <form id="form-pendaftaran" style="display: none; margin-top: 2rem;" onsubmit="kirimData(event)">
+                    <div class="alert-info" id="info-jalur" style="background-color: var(--cta-light); border-left-color: var(--cta); color: #c2410c; display: none;"></div>
+
+                    <div class="form-group">
+                        <label>Nama Siswa <span style="color: var(--error);">*</span></label>
+                        <input id="reg-nama" required type="text" placeholder="Masukkan nama lengkap siswa" />
+                        <span class="small-note" id="note-nama"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kelas <span style="color: var(--error);">*</span></label>
+                        <input id="reg-kelas" max="12" min="1" placeholder="Contoh: 5, 6, 7, atau 8" required type="number" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Asal Sekolah <span style="color: var(--error);">*</span></label>
+                        <input id="reg-sekolah" required type="text" placeholder="Nama sekolah asal" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>Asal Kota <span style="color: var(--error);">*</span></label>
+                        <input id="reg-kota" placeholder="Contoh: Malang" required type="text" />
+                    </div>
+
+                    <div class="form-group">
+                        <label>E-mail <span style="color: var(--error);">*</span></label>
+                        <input id="reg-email" required type="email" placeholder="Pastikan email aktif untuk login CBT" />
+                        <span class="small-note">1 email hanya bisa digunakan untuk 1 anak (tidak bisa lebih).</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nomor Telepon / WhatsApp <span style="color: var(--error);">*</span></label>
+                        <input id="reg-telp" placeholder="+628123456789" value="+62" required type="tel" />
+                        <span class="small-note">Harus menggunakan awalan +62 dan pastikan nomor WhatsApp aktif untuk koordinasi grup.</span>
+                    </div>
+
+                    <!-- Dynamic Input Fields from Firebase settings -->
+                    <div id="dynamic-kolom-container"></div>
+
+                    <div class="form-group">
+                        <label>Mata Pelajaran Ujian <span style="color: var(--error);">*</span></label>
+                        <select id="reg-mapel" required>
+                            <option value="">-- Pilih Mata Pelajaran --</option>
+                        </select>
+                        <span class="small-note">Apabila mendaftar lebih dari 1 mapel, isi formulir 2 kali.</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label id="label-upload">Bukti Persyaratan <span style="color: var(--error);">*</span></label>
+                        <div class="file-upload-box" id="box-upload" onclick="document.getElementById('reg-foto').click()">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <div style="color: var(--primary); font-weight: bold; margin-top: 10px;">Klik di sini untuk pilih foto bukti</div>
+                            <div id="desc-upload" style="color: var(--text-muted); font-size: 0.9em; margin-top: 5px;">Bisa pilih beberapa foto sekaligus</div>
+                            <input accept="image/*" id="reg-foto" multiple style="display: none;" type="file" />
+                        </div>
+                        <div class="preview-container" id="tempat-preview"></div>
+                    </div>
+
+                    <button class="btn-login" id="btn-submit" type="submit">
+                        KIRIM PENDAFTARAN <i class="fa-solid fa-circle-check" style="margin-left: 5px;"></i>
+                    </button>
+                </form>
+            </div>
+
+
+
+            <!-- 6. Screen Success -->
+            <div id="layar-sukses" style="display: none; padding: 20px 0px; text-align: center;">
+                <i class="fa-solid fa-circle-check" style="color: var(--success); font-size: 5rem; margin-bottom: 20px;"></i>
+                <h2 style="color: var(--text-main); margin-top: 0px; font-size: 2rem;">Pendaftaran Berhasil! 🎉</h2>
+                <p style="line-height: 1.6; margin-bottom: 20px; color: var(--text-muted);">Data pendaftaran Anda berhasil diverifikasi oleh sistem.<br />
+                    <strong>Langkah Terakhir:</strong> Wajib bergabung ke Grup WhatsApp kami untuk mendapatkan informasi pengerjaan ujian terbaru.
+                </p>
+
+                <a class="btn-wa-huge" href="#" id="btn-gabung-wa" target="_blank">
+                    <i class="fa-brands fa-whatsapp" style="margin-right: 5px;"></i> GABUNG GRUP WHATSAPP
+                </a>
+
+                <p style="color: var(--error); font-size: 0.85em; margin-bottom: 15px; margin-top: 15px; font-style: italic;">
+                    *Jika tombol di atas meminta WhatsApp Business / bermasalah, silakan gunakan tombol salin di bawah ini.
+                </p>
+
+                <button class="btn-action" onclick="salinLinkWA()" style="margin-bottom: 10px;">
+                    <i class="fa-regular fa-copy"></i> Salin Link Grup WA
+                </button>
+
+                <button onclick="unduhKartuPeserta()" class="btn-action" style="background-color: var(--primary-light); border-color: var(--primary); color: var(--primary); font-weight: bold;">
+                    <i class="fa-solid fa-file-pdf"></i> Unduh Kartu Peserta (PDF)
+                </button>
+
+                <hr style="border: 0; border-top: 1px dashed var(--border); margin: 30px 0;" />
+
+                <button class="btn-action btn-reset" onclick="daftarLagi()">
+                    <i class="fa-solid fa-user-plus"></i> Isi Pendaftaran Siswa Lain
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Firebase Init & Registration logic -->
+    <script src="assets/js/firebase-config.js"></script>
+    <script>
+        // GOOGLE APPS SCRIPT WEBHOOK URL
+        const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyKBR9C0h9unHOU8PcQSLN3u26wyqt6ft7UYoZxhNBdkSwguLvQc5iACpODWFn8kU_ltg/exec";
+
+        let activeEventId = null;
+        let activeEventData = null;
+        let jalurDipilih = "";
+        let fileYangDipilih = [];
+
+        // 1. Fetch Open Event from Firebase
+        db.ref('settings/registration_events').once('value').then(snap => {
+            document.getElementById('layar-loading').style.display = 'none';
+
+            if (!snap.exists()) {
+                return tampilkanTutup("Belum ada event pendaftaran aktif yang disetel oleh Admin.");
+            }
+
+            const events = snap.val();
+            const now = new Date();
+            let foundEvent = null;
+            let eventKey = null;
+
+            for (const key in events) {
+                const ev = events[key];
+                const dStart = new Date(ev.tanggal_buka);
+                const dEnd = new Date(ev.tanggal_tutup);
+                
+                // Cari event reguler yang sedang berjalan saat ini
+                if (now >= dStart && now <= dEnd && ev.jalur_reguler !== false) {
+                    foundEvent = ev;
+                    eventKey = key;
+                    break;
+                }
+            }
+
+            if (foundEvent) {
+                activeEventId = eventKey;
+                activeEventData = foundEvent;
+                initFormEvent();
+            } else {
+                let lastClosed = null;
+                for (const key in events) {
+                    const ev = events[key];
+                    const dEnd = new Date(ev.tanggal_tutup);
+                    if (now > dEnd && ev.jalur_reguler !== false) {
+                        if (!lastClosed || new Date(events[lastClosed.key].tanggal_tutup) < dEnd) {
+                            lastClosed = { key, ...ev };
+                        }
+                    }
+                }
+                if (lastClosed) {
+                    tampilkanTutup(`Pendaftaran untuk event <b>${lastClosed.nama_event}</b> telah ditutup pada ${new Date(lastClosed.tanggal_tutup).toLocaleString('id-ID')}.`);
+                } else {
+                    tampilkanTutup("Pendaftaran Event Try Out belum dibuka saat ini.");
+                }
+            }
+        }).catch(err => {
+            document.getElementById('layar-loading').style.display = 'none';
+            tampilkanTutup("Gagal menghubungkan ke server Firebase. Hubungi Admin.");
+            console.error(err);
+        });
+
+        function tampilkanTutup(pesan) {
+            document.getElementById('layar-tutup').style.display = 'block';
+            document.getElementById('pesan-tutup').innerHTML = pesan;
+        }
+
+        function initFormEvent() {
+            // Check if already registered successfully for this event on this device
+            if (localStorage.getItem('statusDaftar_' + activeEventId) === 'sukses') {
+                tampilkanLayarSukses();
+                return;
+            }
+
+            document.getElementById('layar-form').style.display = 'block';
+
+            // Populate Mapel options
+            const selMapel = document.getElementById('reg-mapel');
+            selMapel.innerHTML = '<option value="">-- Pilih Mata Pelajaran --</option>';
+            if (activeEventData.paket_ujian) {
+                activeEventData.paket_ujian.forEach(p => {
+                    selMapel.innerHTML += `<option value="${p.id}">${p.nama}</option>`;
+                });
+            }
+
+            // Populate Dynamic Columns if configured
+            const dynContainer = document.getElementById('dynamic-kolom-container');
+            dynContainer.innerHTML = '';
+            if (activeEventData.kolom_tambahan) {
+                activeEventData.kolom_tambahan.forEach(k => {
+                    const requiredHTML = k.wajib ? ' <span style="color:var(--error)">*</span>' : '';
+                    const reqAttr = k.wajib ? 'required' : '';
+                    dynContainer.innerHTML += `
+                        <div class="form-group">
+                            <label>${k.label}${requiredHTML}</label>
+                            <input type="text" id="reg-dyn-${k.id}" data-id="${k.id}" data-label="${k.label}" class="dynamic-input" placeholder="Masukkan ${k.label}" ${reqAttr}>
+                        </div>
+                    `;
+                });
+            }
+            
+            // Get pre-selected mapel from URL parameters if any
+            const urlParams = new URLSearchParams(window.location.search);
+            const mapelParam = urlParams.get('mapel');
+            if (mapelParam) {
+                const opt = Array.from(selMapel.options).find(o => o.value === mapelParam);
+                if (opt) {
+                    selMapel.value = mapelParam;
+                }
+            }
+
+            // Auto-select paid pathway (flat Rp 20.000)
+            selectJalur('berbayar');
+        }
+
+        // 2. Select Pathway Action
+        function selectJalur(jalur) {
+            jalurDipilih = 'berbayar';
+
+            const formElement = document.getElementById('form-pendaftaran');
+            formElement.style.display = 'block';
+
+            const infoBox = document.getElementById('info-jalur');
+            const noteNama = document.getElementById('note-nama');
+            const labelUpload = document.getElementById('label-upload');
+            const descUpload = document.getElementById('desc-upload');
+
+            infoBox.style.display = 'block';
+
+            let hargaTeks = 'Rp20.000';
+
+            infoBox.className = "alert-warning";
+            infoBox.style.backgroundColor = "var(--cta-light)";
+            infoBox.style.borderLeftColor = "var(--cta)";
+            infoBox.style.color = "#c2410c";
+            infoBox.innerHTML = `<strong>Pendaftaran Ujian Try Out:</strong><br>Biaya pendaftaran flat sebesar <strong>${hargaTeks}/siswa/mapel</strong>. Silakan bayar menggunakan QRIS resmi A.n LBB Immanuel di bawah ini:<br>
+            <div style="text-align: center; margin: 15px 0;">
+                <img src="https://cbt.lbbimmanuel.com/assets/QRIS.jpeg" alt="QRIS LBB Immanuel" class="qris-img" style="max-width: 250px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--border);">
+            </div>
+            <div style="font-weight: bold; font-size: 0.9em; margin-top: 10px; text-align: center;">
+                * CATATAN: Pastikan Anda menyimpan resi bukti bayar QRIS yang sah untuk diupload di bawah.
+            </div>`;
+            noteNama.innerText = "Ingin daftar kolektif (>5 siswa)? Silakan hubungi WA Admin di +62816551929.";
+            labelUpload.innerHTML = `Bukti Transfer / Pembayaran QRIS (${hargaTeks}) <span style="color:var(--error)">*</span>`;
+            descUpload.innerText = "Unggah bukti pembayaran resi transfer yang sah dan jelas.";
+        }
+
+        // 3. File Input Handlers
+        document.getElementById('reg-foto').addEventListener('change', function (e) {
+            const files = Array.from(e.target.files);
+            if (fileYangDipilih.length + files.length > 5) {
+                Swal.fire("Peringatan", "Maksimal hanya diperbolehkan mengunggah 5 file bukti persyaratan!", "warning");
+                this.value = '';
+                return;
+            }
+            files.forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    fileYangDipilih.push(file);
+                }
+            });
+            renderPreviewFoto();
+            this.value = '';
+        });
+
+        function renderPreviewFoto() {
+            const wadah = document.getElementById('tempat-preview');
+            wadah.innerHTML = '';
+            fileYangDipilih.forEach((file, index) => {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const div = document.createElement('div');
+                    div.className = 'preview-box';
+                    div.innerHTML = `<img src="${e.target.result}" alt="Preview"><button type="button" class="btn-remove-foto" onclick="hapusFoto(${index})"><i class="fa-solid fa-xmark"></i></button>`;
+                    wadah.appendChild(div);
+                }
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function hapusFoto(index) {
+            fileYangDipilih.splice(index, 1);
+            renderPreviewFoto();
+        }
+
+        // Image compression before conversion
+        const toBase64 = file => new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = (event) => {
+                const img = new Image();
+                img.src = event.target.result;
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const MAX_WIDTH = 700;
+                    const MAX_HEIGHT = 1200;
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > MAX_WIDTH) {
+                        height = Math.round((height * MAX_WIDTH) / width);
+                        width = MAX_WIDTH;
+                    }
+                    if (height > MAX_HEIGHT) {
+                        width = Math.round((width * MAX_HEIGHT) / height);
+                        height = MAX_HEIGHT;
+                    }
+
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    let kualitas = 0.6;
+                    if (file.size < 150 * 1024) kualitas = 0.9;
+                    else if (file.size < 400 * 1024) kualitas = 0.8;
+
+                    const dataUrl = canvas.toDataURL('image/jpeg', kualitas);
+                    const base64Data = dataUrl.split(',')[1];
+
+                    resolve({
+                        name: file.name.split('.')[0] + '.jpg',
+                        mimeType: 'image/jpeg',
+                        base64: base64Data
+                    });
+                };
+            };
+            reader.onerror = error => reject(error);
+        });
+
+        // 4. Submit Registration Action
+        let isSubmittingDaftar = false;
+
+        async function kirimData(e) {
+            e.preventDefault();
+            if (isSubmittingDaftar) return;
+            isSubmittingDaftar = true;
+            const btnSubmit = document.getElementById('btn-submit');
+
+            if (fileYangDipilih.length === 0) {
+                Swal.fire("Peringatan", "Mohon unggah file bukti persyaratan atau bayar terlebih dahulu!", "warning");
+                isSubmittingDaftar = false;
+                return;
+            }
+
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = 'MENGIRIM... <i class="fa-solid fa-spinner fa-spin" style="margin-left: 5px;"></i>';
+            Swal.fire({
+                title: 'Memproses Pendaftaran',
+                text: 'Sedang mengunggah berkas bukti bayar dan mendaftarkan data...',
+                allowOutsideClick: false,
+                didOpen: () => { Swal.showLoading(); }
+            });
+
+            try {
+                // Compress & convert screenshots
+                const filePromises = fileYangDipilih.map(file => toBase64(file));
+                const filesData = await Promise.all(filePromises);
+
+                const dataSiswa = {
+                    nama: document.getElementById('reg-nama').value.trim(),
+                    kelas: document.getElementById('reg-kelas').value,
+                    sekolah: document.getElementById('reg-sekolah').value.trim(),
+                    kota: document.getElementById('reg-kota').value.trim(),
+                    email: document.getElementById('reg-email').value.trim().toLowerCase(),
+                    telp: document.getElementById('reg-telp').value
+                };
+
+                // Read dynamic inputs
+                const dynInputs = document.querySelectorAll('.dynamic-input');
+                dynInputs.forEach(inp => {
+                    dataSiswa[inp.getAttribute('data-id')] = inp.value;
+                });
+
+                const paketTarget = document.getElementById('reg-mapel').value;
+
+                // Build webhook payload
+                const payload = {
+                    action: "register",
+                    paketId: paketTarget,
+                    jalur: jalurDipilih,
+                    userData: dataSiswa,
+                    files: filesData,
+                    linkWA: activeEventData && activeEventData.link_wa ? activeEventData.link_wa : "-",
+                    waktuPengerjaan: activeEventData ? (activeEventData.tanggal_buka + " s.d " + activeEventData.tanggal_tutup) : "-"
+                };
+
+                // Submit to GAS Webhook API
+                const response = await fetch(SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
+                const result = await response.json();
+
+                if (result.status === "success") {
+                    const buktiUrls = (result.fileUrls && Array.isArray(result.fileUrls)) ? result.fileUrls.join(", ") : "Terkirim ke Telegram";
+                    const roleOtomatis = 'Berbayar';
+                    
+                    const emailSanitized = dataSiswa.email.replace(/[@.#$[\]]/g, '_');
+                    const dbKey = `${paketTarget}_${emailSanitized}`;
+
+                    // Save to Firebase RTDB
+                    await db.ref(`pendaftaran/${dbKey}`).set({
+                        id_paket: paketTarget,
+                        nama_siswa: dataSiswa.nama,
+                        email: dataSiswa.email,
+                        telepon: dataSiswa.telp,
+                        sekolah: dataSiswa.sekolah,
+                        kelas: dataSiswa.kelas,
+                        kota: dataSiswa.kota,
+                        role: roleOtomatis,
+                        waktu_daftar: new Date().toISOString(),
+                        bukti_bayar_url: buktiUrls,
+                        data_tambahan: dynInputs.length > 0 ? dataSiswa : null
+                    });
+
+                    // Store status to localStorage
+                    localStorage.setItem('statusDaftar_' + activeEventId, 'sukses');
+
+                    // Fetch details of selected exam package
+                    const sel = document.getElementById('reg-mapel');
+                    const paketText = sel.options[sel.selectedIndex].text;
+                    let durasiUjian = 120;
+                    let jumlahSoal = 0;
+                    try {
+                        const snapTryout = await db.ref(`published_soal/${paketTarget}`).once('value');
+                        if (snapTryout.exists()) {
+                            const trData = snapTryout.val();
+                            durasiUjian = trData.waktu || trData.durasi_menit || trData.durasi || 120;
+                            jumlahSoal = trData.soal ? (Array.isArray(trData.soal) ? trData.soal.length : Object.keys(trData.soal).length) : 0;
+                        }
+                    } catch (e) { console.error("Gagal sinkron data tryout", e); }
+
+                    localStorage.setItem('dataPesertaTerakhir', JSON.stringify({
+                        nama: dataSiswa.nama,
+                        email: dataSiswa.email,
+                        sekolah: dataSiswa.sekolah,
+                        kelas: dataSiswa.kelas,
+                        kota: dataSiswa.kota,
+                        role: roleOtomatis,
+                        paket: paketText,
+                        id_paket: paketTarget,
+                        event: activeEventData ? activeEventData.nama_event : "Try Out CBT",
+                        durasi: durasiUjian,
+                        jumlahSoal: jumlahSoal
+                    }));
+
+                    Swal.close();
+
+                    Swal.fire({
+                        icon: 'success', title: 'Pendaftaran Berhasil!', text: 'Sistem berhasil memverifikasi data Anda.',
+                        showConfirmButton: false, timer: 1500, timerProgressBar: true, allowOutsideClick: false
+                    }).then(() => {
+                        tampilkanLayarSukses();
+                    });
+
+                } else {
+                    const errObj = { message: result.message, terdeteksi: result.terdeteksi };
+                    throw new Error(JSON.stringify(errObj));
+                }
+
+            } catch (error) {
+                let errorMsg = "Terjadi kesalahan jaringan.";
+                let terdeteksi = "";
+                try {
+                    const parsed = JSON.parse(error.message);
+                    errorMsg = parsed.message || errorMsg;
+                    terdeteksi = parsed.terdeteksi || "";
+                } catch (e) {
+                    errorMsg = error.message || errorMsg;
+                }
+
+                Swal.fire("Gagal Terkirim", errorMsg, "error");
+            } finally {
+                isSubmittingDaftar = false;
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = 'KIRIM PENDAFTARAN <i class="fa-solid fa-circle-check" style="margin-left: 5px;"></i>';
+            }
+        }
+
+        // 5. Success Flow UI Controllers
+        function tampilkanLayarSukses() {
+            if (document.getElementById('layar-loading')) document.getElementById('layar-loading').style.display = 'none';
+            if (document.getElementById('layar-form')) document.getElementById('layar-form').style.display = 'none';
+
+            if (activeEventData && activeEventData.link_wa) {
+                document.getElementById('btn-gabung-wa').href = activeEventData.link_wa;
+            }
+
+            document.getElementById('layar-sukses').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function daftarLagi() {
+            if (activeEventId) {
+                localStorage.removeItem('statusDaftar_' + activeEventId);
+            }
+            window.location.reload();
+        }
+
+        function salinLinkWA() {
+            if (!activeEventData || !activeEventData.link_wa) {
+                return Swal.fire("Error", "Link WA belum disetel oleh Admin untuk event ini.", "error");
+            }
+            navigator.clipboard.writeText(activeEventData.link_wa).then(() => {
+                Swal.fire({ icon: 'success', title: 'Tersalin!', text: 'Link Grup WA berhasil disalin ke clipboard.', timer: 2000, showConfirmButton: false });
+            });
+        }
+
+        function cobaLagiUpload() {
+            document.getElementById('layar-tunggu').style.display = 'none';
+            document.getElementById('layar-form').style.display = 'block';
+            window.scrollTo(0, 0);
+
+            fileYangDipilih = [];
+            document.getElementById('tempat-preview').innerHTML = '';
+            document.getElementById('reg-foto').value = '';
+        }
+
+        // 7. jsPDF Participant Card Generation
+        async function unduhKartuPeserta() {
+            let dataPeserta = JSON.parse(localStorage.getItem('dataPesertaTerakhir') || "{}");
+            if (!dataPeserta.nama) {
+                return Swal.fire("Error", "Data peserta tidak ditemukan di perangkat ini.", "error");
+            }
+
+            Swal.fire({ title: 'Menyiapkan Kartu...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+            try {
+                // Read fresh tryout information from Firebase if available
+                let trData = null;
+                if (dataPeserta.id_paket) {
+                    const snapTryout = await db.ref('published_soal/' + dataPeserta.id_paket).once('value');
+                    if (snapTryout.exists()) trData = snapTryout.val();
+                }
+
+                if (trData) {
+                    dataPeserta.durasi = trData.waktu || trData.durasi_menit || trData.durasi || 120;
+                    dataPeserta.jumlahSoal = trData.soal ? (Array.isArray(trData.soal) ? trData.soal.length : Object.keys(trData.soal).length) : 0;
+                }
+                localStorage.setItem('dataPesertaTerakhir', JSON.stringify(dataPeserta));
+            } catch (e) {
+                console.error("Gagal sinkron data terbaru dari database", e);
+            }
+            Swal.close();
+
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a5' }); // A5 Landscape Card
+
+            // Card Background
+            doc.setFillColor(248, 250, 252);
+            doc.rect(0, 0, 210, 148, 'F');
+
+            // Header Background (Education Sky Blue)
+            doc.setFillColor(14, 165, 233);
+            doc.rect(0, 0, 210, 35, 'F');
+
+            // Ribbon Accent (Warm Orange)
+            doc.setFillColor(249, 115, 22);
+            doc.rect(0, 35, 210, 3, 'F');
+
+            // Title Text
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(20);
+            doc.setFont("helvetica", "bold");
+            doc.text("KARTU PESERTA UJIAN", 105, 18, { align: "center" });
+
+            doc.setFontSize(10);
+            doc.setFont("helvetica", "normal");
+            doc.text("LBB IMMANUEL - COMPUTER BASED TEST (CBT) MALANG", 105, 26, { align: "center" });
+
+            // White Inner Container Box
+            doc.setFillColor(255, 255, 255);
+            doc.roundedRect(10, 45, 190, 90, 5, 5, 'F');
+            doc.setDrawColor(226, 232, 240);
+            doc.setLineWidth(0.3);
+            doc.roundedRect(10, 45, 190, 90, 5, 5, 'S');
+
+            // ---- COLUMN LEFT: STUDENT BIO ----
+            doc.setTextColor(12, 74, 110);
+            doc.setFontSize(11);
+            doc.setFont("helvetica", "bold");
+            doc.text("DATA PESERTA", 15, 55);
+            doc.setDrawColor(14, 165, 233);
+            doc.setLineWidth(0.5);
+            doc.line(15, 58, 60, 58);
+
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(9);
+            const colLeft = 50;
+
+            doc.setFont("helvetica", "normal");
+            doc.text("Nama Lengkap", 15, 68); doc.text(":", 45, 68);
+            doc.setFont("helvetica", "bold"); doc.text(dataPeserta.nama || "-", colLeft, 68);
+
+            doc.setFont("helvetica", "normal");
+            doc.text("Asal Sekolah", 15, 78); doc.text(":", 45, 78);
+            doc.setFont("helvetica", "bold");
+            let sekolahText = doc.splitTextToSize(dataPeserta.sekolah || "-", 48);
+            doc.text(sekolahText, colLeft, 78);
+
+            doc.setFont("helvetica", "normal");
+            doc.text("Kelas / Kota", 15, 88); doc.text(":", 45, 88);
+            doc.setFont("helvetica", "bold");
+            let kelasKotaText = doc.splitTextToSize(`${dataPeserta.kelas || "-"} / ${dataPeserta.kota || "-"}`, 48);
+            doc.text(kelasKotaText, colLeft, 88);
+
+            doc.setFont("helvetica", "normal");
+            doc.text("Email", 15, 98); doc.text(":", 45, 98);
+            doc.setFont("helvetica", "bold");
+            let emailText = doc.splitTextToSize(dataPeserta.email || "-", 48);
+            doc.text(emailText, colLeft, 98);
+
+            doc.setFont("helvetica", "normal");
+            let nextLeftY = 98 + ((emailText.length - 1) * 5) + 10;
+            doc.text("Jalur Daftar", 15, nextLeftY); doc.text(":", 45, nextLeftY);
+            doc.setFont("helvetica", "bold"); doc.text(dataPeserta.role || "-", colLeft, nextLeftY);
+
+            // Divider vertical line
+            doc.setDrawColor(226, 232, 240);
+            doc.setLineWidth(0.3);
+            doc.line(105, 52, 105, 128);
+
+            // ---- COLUMN RIGHT: EXAM DETAIL ----
+            doc.setTextColor(12, 74, 110);
+            doc.setFontSize(11);
+            doc.setFont("helvetica", "bold");
+            doc.text("INFORMASI UJIAN", 110, 55);
+            doc.setDrawColor(14, 165, 233);
+            doc.setLineWidth(0.5);
+            doc.line(110, 58, 155, 58);
+
+            doc.setTextColor(0, 0, 0);
+            doc.setFontSize(9);
+            const colRight = 145;
+
+            doc.setFont("helvetica", "normal");
+            doc.text("Event Ujian", 110, 68); doc.text(":", 140, 68);
+            doc.setFont("helvetica", "bold");
+            let eventText = doc.splitTextToSize(dataPeserta.event || "-", 50);
+            doc.text(eventText, colRight, 68);
+
+            let nextY = 68 + ((eventText.length - 1) * 5) + 10;
+
+            doc.setFont("helvetica", "normal");
+            doc.text("Mata Pelajaran", 110, nextY); doc.text(":", 140, nextY);
+            doc.setFont("helvetica", "bold");
+            let mapelText = doc.splitTextToSize(dataPeserta.paket || "-", 50);
+            doc.text(mapelText, colRight, nextY);
+
+            nextY = nextY + ((mapelText.length - 1) * 5) + 10;
+
+            doc.setFont("helvetica", "normal");
+            doc.text("Durasi Waktu", 110, nextY); doc.text(":", 140, nextY);
+            doc.setFont("helvetica", "bold"); doc.text(`${dataPeserta.durasi || 120} Menit`, colRight, nextY);
+
+            doc.setFont("helvetica", "normal");
+            nextY += 10;
+            doc.text("Jumlah Soal", 110, nextY); doc.text(":", 140, nextY);
+            doc.setFont("helvetica", "bold"); doc.text(`${dataPeserta.jumlahSoal || 0} Butir`, colRight, nextY);
+
+            // Footer note in PDF
+            doc.setFontSize(7.5);
+            doc.setFont("helvetica", "italic");
+            doc.setTextColor(148, 163, 184);
+            doc.text("Simpan kartu ujian ini. Seluruh jadwal teknis pengerjaan akan dikoordinasikan melalui grup WhatsApp.", 105, 142, { align: "center" });
+
+            doc.save(`Kartu_Peserta_${dataPeserta.nama.replace(/\s+/g, '_')}.pdf`);
+
+            Swal.fire({
+                icon: 'success',
+                title: 'Berhasil Diunduh!',
+                text: 'Kartu Peserta ujian Anda telah berhasil disimpan ke perangkat.',
+                timer: 2500,
+                showConfirmButton: false
+            });
+        }
+    </script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

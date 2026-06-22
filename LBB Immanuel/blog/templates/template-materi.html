@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{TITLE}} - LBB Immanuel</title>
+    <meta name="description" content="{{DESCRIPTION}}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="author" content="Tim Akademik LBB Immanuel">
+    
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../assets/css/style.css">
+    
+    <!-- MathJax Configuration & Script -->
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']],
+          displayMath: [['$$', '$$'], ['\\[', '\\]']]
+        }
+      };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+    <!-- SEO SENJATA PAMUNGKAS: Schema Markup -->
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": ["BlogPosting", "EducationalArticle"],
+        "mainEntityOfPage": {
+          "@type": "WebPage",
+          "@id": "https://www.lbbimmanuel.com/blog/{{SLUG}}.html"
+        },
+        "headline": "{{TITLE}}",
+        "description": "{{DESCRIPTION}}",
+        "image": "{{IMAGE_URL}}",
+        "author": {
+          "@type": "Organization",
+          "name": "Tim Akademik LBB Immanuel",
+          "url": "https://www.lbbimmanuel.com"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "LBB Immanuel",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://www.lbbimmanuel.com/assets/img/logo.png"
+          }
+        },
+        "datePublished": "{{DATE_ISO}}",
+        "dateModified": "{{DATE_ISO}}",
+        "educationalLevel": "SD, SMP, SMA",
+        "teaches": "{{CATEGORY}}",
+        "inLanguage": "id",
+        "audience": {
+          "@type": "EducationalAudience",
+          "educationalRole": "student"
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.lbbimmanuel.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog & Soal",
+            "item": "https://www.lbbimmanuel.com/blog"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "{{TITLE}}",
+            "item": "https://www.lbbimmanuel.com/blog/{{SLUG}}.html"
+          }
+        ]
+      }
+    ]
+    </script>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="../index.html" class="brand">
+                <i class="fa-solid fa-graduation-cap"></i> LBB <span>Immanuel</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../index.html" class="nav-link">Home</a></li>
+                <li><a href="../kelas-online.html" class="nav-link">Kelas Online</a></li>
+                <li><a href="../daftar-to.html" class="nav-link">Pendaftaran TO</a></li>
+                <li><a href="index.html" class="nav-link active">Blog & Soal</a></li>
+                <li><a href="../daftar-to.html" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">Daftar Sekarang</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Blog Page Layout -->
+    <div class="container blog-layout">
+        
+        <!-- Left: Article Content -->
+        <article class="blog-article">
+            <h1>{{TITLE}}</h1>
+            
+            <nav aria-label="Breadcrumb" class="breadcrumb-container" style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-muted); overflow: hidden;">
+                <ol style="list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
+                    <li style="display: inline-flex; align-items: center; gap: 8px;"><a href="../index.html" style="color: var(--primary); text-decoration: none;">Home</a> <i class="fa-solid fa-chevron-right" style="font-size: 0.7rem;"></i></li>
+                    <li style="display: inline-flex; align-items: center; gap: 8px;"><a href="index.html" style="color: var(--primary); text-decoration: none;">Blog & Soal</a> <i class="fa-solid fa-chevron-right" style="font-size: 0.7rem;"></i></li>
+                    <li aria-current="page" style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 250px;" title="{{TITLE}}">{{TITLE}}</li>
+                </ol>
+            </nav>
+            
+            <div class="blog-meta">
+                <span><i class="fa-regular fa-calendar"></i> {{DATE}}</span>
+                <span><i class="fa-regular fa-user"></i> {{AUTHOR}}</span>
+                <span><i class="fa-regular fa-folder-open"></i> {{CATEGORY}}</span>
+            </div>
+
+            <!-- Optional Wikipedia/Cover Image -->
+            {{COVER_IMAGE}}
+
+            <div class="blog-content">
+                <!-- Inline Table of Contents (visible on mobile only) -->
+                <div class="inline-toc-card">
+                    <button class="inline-toc-trigger" id="inline-toc-trigger" aria-expanded="false" aria-controls="inline-toc-content">
+                        <span><i class="fa-solid fa-list-ol"></i> Daftar Isi Materi</span>
+                        <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                    </button>
+                    <div class="inline-toc-content" id="inline-toc-content">
+                        <ul class="inline-toc-list">
+                            {{TOC_HTML}}
+                        </ul>
+                    </div>
+                </div>
+
+                {{CONTENT}}
+
+                <!-- Bibliografi -->
+                {{BIBLIOGRAPHY_HTML}}
+
+                <!-- CTA Action -->
+                <div class="cta-post-box">
+                    <div class="cta-post-title">Mau Uji Kemampuanmu? 🚀</div>
+                    <div class="cta-post-desc">Yuk, perdalam pemahamanmu tentang materi ini dengan mengerjakan latihan soal interaktif langsung di website kami!</div>
+                    <div class="cta-btn-group">
+                        <a class="cta-btn materi" href="index.html">
+                            <i class="fa-solid fa-book-open"></i> Materi Lainnya
+                        </a>
+                        <a class="cta-btn soal" href="index.html">
+                            <i class="fa-solid fa-clipboard-question"></i> Latihan Soal Interaktif
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Disqus Comments Section -->
+            <div id="disqus_comments" style="margin-top: 3rem; background: var(--bg-card); padding: 2.25rem; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); border: 1px solid var(--border);">
+                <h3 style="margin-top: 0; margin-bottom: 1.5rem; color: var(--text-main); font-size: 1.35rem; font-family: 'Outfit', sans-serif; display: flex; align-items: center; gap: 10px;"><i class="fa-regular fa-comments" style="color: var(--primary);"></i> Kolom Diskusi & Tanya Jawab</h3>
+                <div id="disqus_thread"></div>
+                <script>
+                    var disqus_config = function () {
+                        this.page.url = window.location.href;
+                        this.page.identifier = '{{SLUG}}';
+                    };
+                    (function() {
+                        var d = document, s = d.createElement('script');
+                        s.src = 'https://lbbimmanuel.disqus.com/embed.js';
+                        s.setAttribute('data-timestamp', +new Date());
+                        (d.head || d.body).appendChild(s);
+                    })();
+                </script>
+                <noscript>Mohon aktifkan JavaScript untuk melihat <a href="https://disqus.com/?ref_noscript">komentar yang disediakan oleh Disqus.</a></noscript>
+            </div>
+        </article>
+
+        <!-- Right: Table of Contents Sidebar (Melayang) -->
+        <aside class="blog-sidebar">
+            <nav class="sticky-toc" aria-label="Table of Contents">
+                <h3>Daftar Isi Materi</h3>
+                <ul class="toc-list">
+                    {{TOC_HTML}}
+                </ul>
+            </nav>
+        </aside>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top" class="floating-back-to-top" title="Kembali ke Atas" aria-label="Back to Top Button">
+        <i class="fa-solid fa-chevron-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>LBB Immanuel</h3>
+                <p>Lembaga bimbingan belajar terpercaya sejak 1998. Menyediakan kelas tatap muka langsung di Malang dan kelas online interaktif persiapan ujian serta olimpiade sains (OSN).</p>
+                <div class="footer-socials">
+                    <a href="https://www.youtube.com/c/LBBImmanuel_Malang" class="footer-social-link" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.instagram.com/lbbimmanuel" class="footer-social-link" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-title">Program Kami</h4>
+                <ul class="footer-links">
+                    <li><a href="../kelas-online.html">Les SD Malang</a></li>
+                    <li><a href="../kelas-online.html">Les SMP Malang</a></li>
+                    <li><a href="../kelas-online.html">Les SMA Malang</a></li>
+                    <li><a href="../kelas-online.html">Les Olimpiade Malang</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Tautan Berguna</h4>
+                <ul class="footer-links">
+                    <li><a href="../index.html">Halaman Utama</a></li>
+                    <li><a href="../kelas-online.html">Etalase Kelas Online</a></li>
+                    <li><a href="../daftar-to.html">Pendaftaran Try Out</a></li>
+                    <li><a href="index.html">Blog & Soal Interaktif</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 LBB Immanuel Malang. Hak Cipta Dilindungi Undang-Undang.</p>
+            <p>Built with Jamstack Technology &hearts;</p>
+        </div>
+    </footer>
+
+    <!-- TOC Navigation script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('.blog-section');
+            const tocItems = document.querySelectorAll('.toc-item');
+
+            // Scroll listener for TOC active state
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - 120)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                tocItems.forEach(item => {
+                    item.classList.remove('active');
+                    const link = item.querySelector('a');
+                    if (link && link.getAttribute('href') === `#${current}`) {
+                        item.classList.add('active');
+                    }
+                });
+            });
+        });
+    </script>
+    <script src="../assets/js/main.js"></script>
+    <!-- Disqus Count Script -->
+    <script id="dsq-count-scr" src="https://lbbimmanuel.disqus.com/count.js" async></script>
+</body>
+</html>

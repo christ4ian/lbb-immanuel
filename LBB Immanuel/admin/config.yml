@@ -1,0 +1,64 @@
+backend:
+  name: github
+  repo: cacap/lbb-immanuel # Ganti dengan username/repo GitHub Anda saat dideploy
+  branch: main
+  base_url: https://lbb-immanuel.pages.dev # Domain utama Cloudflare Pages Anda
+  auth_endpoint: /api/auth
+
+local_backend: true # Mengizinkan pengeditan lokal menggunakan npx decap-cms-proxy-server saat development
+
+media_folder: "assets/images/blog"
+public_folder: "/assets/images/blog"
+
+collections:
+  - name: "posts"
+    label: "Artikel & Kuis"
+    label_singular: "Artikel/Kuis"
+    folder: "blog/posts"
+    create: true
+    slug: "{{id}}"
+    extension: "json"
+    format: "json"
+    fields:
+      - {label: "ID Post (samakan dengan nama file, misal: materi-aljabar-lanjut-smp)", name: "id", widget: "string"}
+      - {label: "Tipe Konten", name: "type", widget: "select", options: [{label: "Materi Belajar", value: "materi"}, {label: "Latihan Soal (Kuis)", value: "kuis"}]}
+      - {label: "Tampilkan di Slider Utama (Featured Post)?", name: "featured", widget: "boolean", default: false}
+      - {label: "Tampilkan di List Samping (Trending Post)?", name: "trending", widget: "boolean", default: false}
+      - {label: "Judul Halaman", name: "title", widget: "string"}
+      - {label: "Tanggal Rilis", name: "date", widget: "string", default: "20 Juni 2026"}
+      - {label: "Penulis", name: "author", widget: "string", default: "Tim Akademik LBB"}
+      - {label: "Kategori (contoh: Matematika SMP, IPA SD)", name: "category", widget: "string"}
+      - {label: "Waktu Baca / Jumlah Soal (contoh: 8 Menit Membaca, 15 Pertanyaan Interaktif)", name: "readTime", widget: "string"}
+      - {label: "Deskripsi Singkat (SEO)", name: "description", widget: "text"}
+      - {label: "Gambar Unggulan (URL)", name: "image", widget: "string", required: false}
+      - {label: "Ikon FontAwesome (contoh: fa-calculator)", name: "icon", widget: "string", default: "fa-book-open"}
+      
+      # Kolom khusus untuk tipe MATERI
+      - label: "Bagian Konten (Khusus Tipe Materi)"
+        name: "sections"
+        widget: "list"
+        required: false
+        fields:
+          - {label: "ID Section (untuk TOC, contoh: teorema-vieta)", name: "id", widget: "string"}
+          - {label: "Judul Bagian", name: "title", widget: "string"}
+          - {label: "Isi Konten (HTML / Teks)", name: "content", widget: "markdown"}
+          
+      - label: "Daftar Isi / TOC (Khusus Tipe Materi)"
+        name: "toc"
+        widget: "list"
+        required: false
+        fields:
+          - {label: "ID Section (harus sama dengan ID di atas)", name: "id", widget: "string"}
+          - {label: "Judul di Daftar Isi", name: "title", widget: "string"}
+          
+      - {label: "Daftar Pustaka (Khusus Tipe Materi)", name: "bibliography", widget: "string", required: false}
+
+      # Kolom khusus untuk tipe KUIS
+      - label: "Daftar Pertanyaan (Khusus Tipe Kuis)"
+        name: "questions"
+        widget: "list"
+        required: false
+        fields:
+          - {label: "Pertanyaan (bisa pakai tag HTML sederhana)", name: "question", widget: "string"}
+          - {label: "Pilihan Jawaban (isi tepat 4 pilihan)", name: "options", widget: "list", field: {label: "Pilihan Jawaban (A/B/C/D)", name: "option", widget: "string"}}
+          - {label: "Jawaban Benar (pilih huruf kecil)", name: "answer", widget: "select", options: [{label: "A", value: "a"}, {label: "B", value: "b"}, {label: "C", value: "c"}, {label: "D", value: "d"}]}

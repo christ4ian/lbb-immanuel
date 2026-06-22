@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Etalase Program Kelas Online - LBB Immanuel</title>
+    <meta name="description" content="Eksplorasi pilihan program kelas bimbingan belajar online unggulan di LBB Immanuel. Menawarkan kelas persiapan OSN Matematika, IPA, dan Matematika SMA. Ready menghadapi OSN-P!">
+    
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    
+    <style>
+        /* Custom Styling for Kelas Online & TO OSN-P Page */
+        
+        /* Spacing overrides to resolve empty gaps (Tighter vertical layout) */
+        .section-header {
+            margin-bottom: 1.5rem !important;
+        }
+        .section-header h2 {
+            margin-top: 0;
+            margin-bottom: 6px;
+            font-size: 2rem !important;
+        }
+        .section-header p {
+            margin-bottom: 0;
+            font-size: 1rem !important;
+        }
+        
+        .features-section, .timeline-section, .faq-section {
+            padding: 2.25rem 0 !important;
+        }
+        #kelas-prestasi {
+            padding: 2.25rem 0 !important;
+        }
+        
+        /* Hero layout */
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2.5rem;
+            align-items: center;
+            text-align: left;
+        }
+        
+        @media (max-width: 992px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+        }
+        
+        /* Trust badges in Hero */
+        .trust-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (max-width: 992px) {
+            .trust-badges {
+                justify-content: center;
+            }
+        }
+        
+        .badge-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--primary-light);
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 5px 12px;
+            border-radius: 99px;
+            border: 1px solid rgba(14, 165, 233, 0.12);
+            transition: var(--transition);
+        }
+        
+        .badge-item i {
+            color: var(--primary);
+        }
+        
+        .badge-item:hover {
+            background-color: #e0f2fe;
+            transform: translateY(-2px);
+        }
+
+        /* Glassmorphism Feature Card in Hero */
+        .hero-summary-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
+            box-shadow: 0 15px 35px -10px rgba(12, 74, 110, 0.12);
+            position: relative;
+        }
+        
+        .hero-summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--cta));
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+        
+        .hero-summary-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .hero-summary-card ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            padding-left: 0;
+            margin: 0;
+        }
+        
+        .hero-summary-card li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+        
+        .hero-summary-card li i {
+            color: var(--success);
+            margin-top: 3px;
+            font-size: 0.88rem;
+        }
+
+        /* Keunggulan Section Styles */
+        .features-section {
+            padding: 2.25rem 0;
+            background-color: var(--bg-alt);
+            position: relative;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+        
+        .feature-card-premium {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .feature-card-premium:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .feature-card-premium .icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            background-color: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            margin-bottom: 0.85rem;
+            transition: var(--transition);
+        }
+        
+        .feature-card-premium:hover .icon-box {
+            background-color: var(--primary);
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+        
+        .feature-card-premium h3 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+        }
+        
+        .feature-card-premium p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* Custom Class Card Styles */
+        .card-meetings {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            background-color: var(--primary-light);
+            padding: 4px 10px;
+            border-radius: 99px;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            border: 1px solid rgba(14, 165, 233, 0.12);
+        }
+        
+        .card-price {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--cta);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: baseline;
+            gap: 4px;
+        }
+
+        /* Try Out Section & Grid */
+        .to-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.25rem;
+            margin-top: 2rem;
+        }
+        
+        .to-card-premium {
+            background: var(--bg-main);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .to-card-premium:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px -10px rgba(12, 74, 110, 0.15);
+        }
+        
+        .to-card-premium.to-sd {
+            border-top: 5px solid var(--primary);
+        }
+        
+        .to-card-premium.to-smp {
+            border-top: 5px solid var(--cta);
+        }
+        
+        .to-card-premium:hover.to-sd {
+            border-color: var(--primary);
+        }
+        
+        .to-card-premium:hover.to-smp {
+            border-color: var(--cta);
+        }
+        
+        .to-card-icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            transition: var(--transition);
+        }
+        
+        .to-sd .to-card-icon-box {
+            background-color: var(--primary-light);
+            color: var(--primary);
+        }
+        
+        .to-smp .to-card-icon-box {
+            background-color: var(--cta-light);
+            color: var(--cta);
+        }
+        
+        .to-card-premium h3 {
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+        
+        .to-card-premium p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 1.25rem;
+        }
+        
+        .to-features-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 1.25rem;
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border);
+            padding-left: 0;
+        }
+        
+        .to-features-list li {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .to-features-list li i {
+            color: var(--success);
+            font-size: 0.8rem;
+        }
+
+        /* Try Out Advantages Highlights */
+        .to-advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+            background-color: var(--bg-main);
+            padding: 1.25rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .to-advantage-item {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+        
+        .to-advantage-item i {
+            color: var(--cta);
+            font-size: 0.95rem;
+            margin-top: 2px;
+            background-color: var(--cta-light);
+            padding: 6px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        
+        .to-advantage-item h4 {
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            color: var(--text-main);
+            font-weight: 700;
+        }
+        
+        .to-advantage-item p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin: 0;
+        }
+        
+        /* FAQ Accordion */
+        .faq-section {
+            padding: 3.5rem 0;
+            background-color: var(--bg-alt);
+            border-top: 1px solid var(--border);
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 2.5rem auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        
+        .faq-item {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            transition: var(--transition);
+        }
+        
+        .faq-question {
+            padding: 1.25rem 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: var(--transition);
+            font-size: 1.05rem;
+        }
+        
+        .faq-question:hover {
+            background-color: rgba(14, 165, 233, 0.02);
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s ease;
+            color: var(--primary);
+        }
+        
+        .faq-answer-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.3s ease-in-out;
+            overflow: hidden;
+        }
+        
+        .faq-item.active .faq-answer-wrapper {
+            grid-template-rows: 1fr;
+        }
+        
+        .faq-answer {
+            min-height: 0;
+            padding: 0 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            transition: padding 0.3s ease-in-out;
+        }
+        
+        .faq-item.active {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .faq-item.active .faq-question {
+            color: var(--primary);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 1.25rem 1.5rem;
+        }
+
+        /* Dynamic Sequence Timeline inside modal */
+        .osn-timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .osn-timeline::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 11px;
+            bottom: 10px;
+            width: 2px;
+            background-color: var(--border);
+            z-index: 1;
+        }
+        
+        .osn-timeline-step {
+            position: relative;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            z-index: 2;
+        }
+        
+        .osn-timeline-badge {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            z-index: 3;
+            border: 2px solid;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .osn-timeline-step.completed .osn-timeline-badge {
+            background-color: var(--success-light);
+            color: var(--success);
+            border-color: var(--success);
+        }
+        
+        .osn-timeline-step.active .osn-timeline-badge {
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
+        }
+        
+        .osn-timeline-step.coming-soon .osn-timeline-badge {
+            background-color: var(--bg-alt);
+            color: var(--text-muted);
+            border-color: var(--border);
+        }
+        
+        .osn-timeline-content {
+            flex-grow: 1;
+        }
+        
+        .osn-timeline-title {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+        
+        .status-indicator {
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 99px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .status-indicator.completed {
+            background-color: var(--success-light);
+            color: var(--success);
+            border: 1px solid rgba(34, 197, 94, 0.15);
+        }
+        
+        .status-indicator.active {
+            background-color: var(--cta-light);
+            color: var(--cta);
+            border: 1px solid rgba(249, 115, 22, 0.15);
+        }
+        
+        .status-indicator.coming-soon {
+            background-color: var(--bg-alt);
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+        
+        .osn-timeline-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        /* Readability font upgrades */
+        body {
+            font-size: 16.5px !important;
+        }
+        
+        .badge-item {
+            font-size: 0.88rem !important;
+        }
+        
+        .hero-summary-card li {
+            font-size: 0.95rem !important;
+        }
+        
+        .hero-summary-card li p {
+            font-size: 0.88rem !important;
+        }
+        
+        .feature-card-premium p {
+            font-size: 0.9rem !important;
+        }
+        
+        .feature-card-premium h3 {
+            font-size: 1.15rem !important;
+        }
+        
+        .to-card-premium p {
+            font-size: 0.9rem !important;
+        }
+        
+        .to-card-premium h3 {
+            font-size: 1.25rem !important;
+        }
+        
+        .to-features-list li {
+            font-size: 0.85rem !important;
+        }
+        
+        .to-advantage-item h4 {
+            font-size: 1.05rem !important;
+        }
+        
+        .to-advantage-item p {
+            font-size: 0.88rem !important;
+        }
+
+        /* Responsive Pricing Ribbon */
+        .pricing-ribbon {
+            background-color: var(--primary-light);
+            border: 1px solid rgba(14, 165, 233, 0.18);
+            border-radius: var(--radius-md);
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+        
+        .pricing-ribbon-col {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .pricing-ribbon-col.price-side {
+            justify-content: flex-start;
+        }
+        
+        .pricing-ribbon-col.promo-side {
+            justify-content: flex-end;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        
+        .ribbon-label {
+            background-color: var(--text-main);
+            color: white;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .ribbon-price-text {
+            font-weight: 700;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+        }
+        
+        .ribbon-price-badge {
+            background-color: var(--cta);
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 99px;
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.25);
+            line-height: 1.2;
+            display: inline-block;
+        }
+        
+        .pricing-ribbon-divider {
+            width: 1px;
+            height: 30px;
+            background-color: rgba(12, 74, 110, 0.15);
+        }
+        
+        .ribbon-promo-icon {
+            font-size: 1.15rem;
+            margin-right: 2px;
+        }
+        
+        @media (max-width: 768px) {
+            .pricing-ribbon {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+                gap: 0.85rem;
+                padding: 1.25rem 1rem;
+            }
+            
+            .pricing-ribbon-col {
+                flex-direction: column;
+                align-items: center;
+                gap: 8px;
+            }
+            
+            .pricing-ribbon-col.price-side {
+                width: 100%;
+            }
+            
+            .pricing-ribbon-divider {
+                width: 80%;
+                height: 1px;
+                background-color: rgba(12, 74, 110, 0.1);
+                margin: 4px 0;
+            }
+            
+            .pricing-ribbon-col.promo-side {
+                justify-content: center;
+                font-size: 0.9rem;
+                width: 100%;
+            }
+        }
+
+        /* 2-Column Responsive Grid on Mobile for OSN Classes and Try Out */
+        @media (max-width: 768px) {
+            .grid-cards, .to-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 0.75rem !important;
+            }
+            
+            .grid-cards .card, .to-grid .to-card-premium {
+                padding: 1rem !important;
+                border-radius: var(--radius-md) !important;
+            }
+            
+            .card-icon, .to-card-icon-box {
+                width: 36px !important;
+                height: 36px !important;
+                font-size: 1rem !important;
+                margin-bottom: 0.75rem !important;
+            }
+            
+            .card h3, .to-card-premium h3 {
+                font-size: 0.95rem !important;
+                margin-bottom: 6px !important;
+                line-height: 1.3 !important;
+            }
+            
+            .card p, .to-card-premium p {
+                font-size: 0.78rem !important;
+                line-height: 1.4 !important;
+                margin-bottom: 0.75rem !important;
+            }
+            
+            .card-meetings {
+                font-size: 0.65rem !important;
+                padding: 2px 6px !important;
+                margin-bottom: 0.4rem !important;
+            }
+            
+            .card-price, .to-price {
+                font-size: 1.15rem !important;
+                margin-bottom: 0.5rem !important;
+            }
+            
+            .to-features-list {
+                margin-top: 0.5rem !important;
+                margin-bottom: 0.75rem !important;
+                padding-top: 6px !important;
+                gap: 4px !important;
+            }
+            
+            .to-features-list li {
+                font-size: 0.72rem !important;
+                gap: 4px !important;
+            }
+            
+            .to-features-list li i {
+                font-size: 0.72rem !important;
+            }
+            
+            .btn-cta {
+                padding: 8px 10px !important;
+                font-size: 0.78rem !important;
+            }
+            
+            /* Custom alignment for class cards footer link and schedule */
+            .card div[style*="display:flex"] {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 4px !important;
+            }
+            
+            .card div[style*="display:flex"] span {
+                font-size: 0.72rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <nav class="navbar">
+        <div class="container navbar-container">
+            <a href="index.html" class="brand">
+                <i class="fa-solid fa-graduation-cap"></i> LBB <span>Immanuel</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="kelas-online.html" class="nav-link active">Kelas Online</a></li>
+                <li><a href="daftar-to.html" class="nav-link">Pendaftaran TO</a></li>
+                <li><a href="blog/index.html" class="nav-link">Blog & Soal</a></li>
+                <li><a href="daftar-to.html" class="btn btn-primary" style="padding: 0.5rem 1.25rem;">Daftar Sekarang</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header Hero Section (Premium 2-Column Layout) -->
+    <header style="position: relative; overflow: hidden; padding: 6.5rem 0 2rem 0; background: radial-gradient(100% 100% at 50% 0%, var(--primary-light) 0%, rgba(255, 255, 255, 0) 100%);">
+        <!-- Floating Academic Shapes for Lively Design -->
+        <div class="floating-shape shape-1"><i class="fa-solid fa-calculator"></i></div>
+        <div class="floating-shape shape-2"><i class="fa-solid fa-atom"></i></div>
+        <div class="floating-shape shape-3"><i class="fa-solid fa-book-open"></i></div>
+        <div class="floating-shape shape-4"><i class="fa-solid fa-ruler-combined"></i></div>
+        <div class="floating-shape shape-5"><i class="fa-solid fa-graduation-cap"></i></div>
+
+        <div class="container hero-container">
+            <div>
+                <span style="font-weight: 800; font-size: 0.85rem; color: var(--cta); text-transform: uppercase; letter-spacing: 2px; display: inline-block; background-color: var(--cta-light); padding: 6px 16px; border-radius: 99px; margin-bottom: 1rem;">
+                    <i class="fa-solid fa-award"></i> Persiapan Juara OSN-P &amp; OSN-K
+                </span>
+                <h1 style="font-size: 3rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem; line-height: 1.2; letter-spacing: -1px;">
+                    Siap Hadapi <span style="background: linear-gradient(90deg, var(--primary), #0284c7); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">OSN-P &amp; OSN-K 2026/2027</span>
+                </h1>
+                <p style="font-size: 1.05rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 1.5rem;">
+                    Bimbingan online intensif dan try out terstandar nasional untuk mengantarkan putra-putri Anda menembus babak seleksi provinsi OSN secara optimal.
+                </p>
+                
+                <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                    <a href="#kelas-prestasi" class="btn btn-primary" style="padding: 0.75rem 1.6rem; font-size: 0.95rem;">
+                        Lihat Paket Kelas <i class="fa-solid fa-arrow-down" style="margin-left: 5px;"></i>
+                    </a>
+                    <a href="#to-cbt-provinsi" class="btn btn-outline" style="padding: 0.75rem 1.6rem; font-size: 0.95rem;">
+                        Simulasi Try Out OSN-P <i class="fa-solid fa-desktop" style="margin-left: 5px;"></i>
+                    </a>
+                </div>
+                
+                <div class="trust-badges" style="margin-top: 0; margin-bottom: 0;">
+                    <div class="badge-item">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Tentor Medalis OSN</span>
+                    </div>
+                    <div class="badge-item">
+                        <i class="fa-solid fa-desktop"></i>
+                        <span>Platform CBT Akurat</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Fasilitas Bimbingan (Benefit/Outcomes Copy) -->
+            <div class="hero-summary-card">
+                <h3><i class="fa-solid fa-circle-nodes" style="color: var(--primary);"></i> Fasilitas Bimbingan</h3>
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <strong>Modul PREMIUM Eksklusif:</strong>
+                            <p style="font-size: 0.8rem; margin: 2px 0 0 0;">Pembinaan khusus untuk Matematika &amp; IPA (SD/SMP).</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <strong>Rekaman Sesi Belajar:</strong>
+                            <p style="font-size: 0.8rem; margin: 2px 0 0 0;">Siswa dapat memutar ulang penjelasan kelas kapan pun untuk memperkuat pemahaman.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <strong>Try Out Bulanan GRATIS:</strong>
+                            <p style="font-size: 0.8rem; margin: 2px 0 0 0;">Mengukur daya saing dan kesiapan mental dengan simulasi CBT berskala nasional.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <strong>Eksklusif 20 Siswa per Kelas:</strong>
+                            <p style="font-size: 0.8rem; margin: 2px 0 0 0;">Kuota terbatas untuk menjaga efisiensi dan fokus belajar yang kondusif.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Content -->
+    <main style="margin-top: 0; margin-bottom: 2rem;">
+        
+        <!-- Section: Alur Pembelajaran (Cara Belajar Kami) -->
+        <section class="timeline-section" style="border-top: 1px solid var(--border); padding: 2.25rem 0 !important;">
+            <div class="container">
+                <div class="section-header">
+                    <span style="font-weight: 700; font-size: 0.85rem; color: var(--cta); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 8px;">
+                        <i class="fa-solid fa-route"></i> Alur Pembinaan
+                    </span>
+                    <h2>Alur Pembelajaran Kelas Online</h2>
+                    <p>Sistem bimbingan terpadu dan disiplin yang melatih kemampuan berpikir tingkat tinggi siswa secara bertahap.</p>
+                </div>
+                
+                <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem;">
+                    <!-- Step 1 -->
+                    <div class="feature-card-premium" style="display: flex; flex-direction: column;">
+                        <span style="font-size: 2.5rem; font-weight: 800; color: rgba(14, 165, 233, 0.15); position: absolute; top: 10px; right: 15px;">01</span>
+                        <div class="icon-box" style="margin-bottom: 0.75rem;">
+                            <i class="fa-solid fa-users-viewfinder"></i>
+                        </div>
+                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;">PDF Soal Latihan H-1</h3>
+                        <p style="font-size: 0.82rem;">Siswa &amp; orang tua masuk ke grup koordinasi WA. Lembar soal PDF dibagikan H-1 sebelum kelas. Siswa disarankan mencoba mengerjakannya terlebih dahulu semaksimal mungkin.</p>
+                    </div>
+                    
+                    <!-- Step 2 -->
+                    <div class="feature-card-premium" style="display: flex; flex-direction: column;">
+                        <span style="font-size: 2.5rem; font-weight: 800; color: rgba(14, 165, 233, 0.15); position: absolute; top: 10px; right: 15px;">02</span>
+                        <div class="icon-box" style="margin-bottom: 0.75rem;">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Pembahasan Live 1 Arah</h3>
+                        <p style="font-size: 0.82rem;">Sesi inti Google Meet selama 1 jam berfokus pada bedah soal mendalam oleh tentor ahli. Siswa menyimak penjelasan logika konsep dan trik cepat penyelesaian secara satu arah.</p>
+                    </div>
+                    
+                    <!-- Step 3 -->
+                    <div class="feature-card-premium" style="display: flex; flex-direction: column;">
+                        <span style="font-size: 2.5rem; font-weight: 800; color: rgba(14, 165, 233, 0.15); position: absolute; top: 10px; right: 15px;">03</span>
+                        <div class="icon-box" style="margin-bottom: 0.75rem;">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;">Latihan Variasi &amp; Solusi</h3>
+                        <p style="font-size: 0.82rem;">Soal latihan baru dengan variasi sejenis dibagikan ke grup WA untuk menguji pemahaman mandiri. Soal ini tidak dibahas melalui video, melainkan disediakan PDF solusi lengkap untuk koreksi mandiri.</p>
+                    </div>
+                    
+                    <!-- Step 4 -->
+                    <div class="feature-card-premium" style="display: flex; flex-direction: column;">
+                        <span style="font-size: 2.5rem; font-weight: 800; color: rgba(14, 165, 233, 0.15); position: absolute; top: 10px; right: 15px;">04</span>
+                        <div class="icon-box" style="margin-bottom: 0.75rem;">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <h3 style="font-size: 1.05rem; margin-bottom: 4px;">TO CBT &amp; Rapor Nasional</h3>
+                        <p style="font-size: 0.82rem;">Setiap akhir bulan, siswa mengikuti Try Out CBT berskala nasional untuk menguji kompetensi bersaing dengan ribuan siswa dari luar kelas, lengkap dengan rapor analisis nilai &amp; ranking nasional.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section: Pilihan Kelas Online -->
+        <section id="kelas-prestasi" style="padding: 2.25rem 0 !important; border-top: 1px solid var(--border);">
+            <div class="container">
+                <div class="section-header">
+                    <span style="font-weight: 700; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 8px;">
+                        <i class="fa-solid fa-laptop-code"></i> Live Google Meet
+                    </span>
+                    <h2>Pilihan Kelas Online OSN</h2>
+                    <p>Pilih kelas bimbingan live yang sesuai dengan jenjang sekolah dan bidang olimpiade putra-putri Anda.</p>
+                </div>
+                
+                <div class="grid-cards" style="gap: 1.5rem;">
+                    <!-- OSN-P 2026 Mat SD -->
+                    <div class="card" onclick="openSyllabusModal(this)" 
+                         data-sequence-type="osn-2026"
+                         data-title="OSN-P 2026 Matematika SD"
+                         data-desc="Rangkaian pembinaan kompetisi matematika tingkat SD untuk seleksi tahun 2026. Bimbingan kelas intensif saat ini difokuskan penuh pada materi seleksi tingkat Provinsi (OSN-P)."
+                         data-syllabus="&lt;ul&gt;&lt;li&gt;Teori Bilangan (Keterbagian, FPB &amp; KPK, Sisa Pembagian)&lt;/li&gt;&lt;li&gt;Aljabar (Pola Bilangan, Persamaan Linier, Himpunan)&lt;/li&gt;&lt;li&gt;Geometri (Sudut, Segitiga, Lingkaran, Luas &amp; Keliling)&lt;/li&gt;&lt;li&gt;Kombinatorika (Prinsip Rumah Burung, Pencacahan, Peluang Dasar)&lt;/li&gt;&lt;/ul&gt;"
+                         data-schedule="Setiap Senin &amp; Rabu pukul 16.00 - 17.30 WIB"
+                         data-price="Rp 350.000 / bulan (4x Pertemuan)"
+                         data-register="daftar-to.html?mapel=osn-mtk-sd">
+                        <div class="card-icon" style="width: 48px; height: 48px; font-size: 1.25rem; margin-bottom: 1rem;"><i class="fa-solid fa-calculator"></i></div>
+                        <span class="subject-badge osn">Rangkaian Kelas OSN-P 2026</span>
+                        <h3>OSN-P 2026 Mat SD</h3>
+                        <div class="card-meetings">4x Pertemuan Bimbingan</div>
+                        <div class="card-price">Rp 350.000 <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">/ bulan</span></div>
+                        <p style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 1.25rem;">Pembinaan matematika SD terstruktur persiapan OSN-P (Provinsi). Dilengkapi Modul Premium, bank soal, dan Try Out akhir bulan.</p>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top: auto; border-top: 1px solid var(--border); padding-top: 10px;">
+                            <span style="font-size:0.8rem; font-weight:700; color:var(--primary);"><i class="fa-regular fa-clock"></i> Senin &amp; Rabu</span>
+                            <span style="font-size:0.8rem; font-weight:700; color:var(--cta);">Detail &amp; Silabus <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- OSN-P 2026 Mat SMP -->
+                    <div class="card" onclick="openSyllabusModal(this)" 
+                         data-sequence-type="osn-2026"
+                         data-title="OSN-P 2026 Matematika SMP"
+                         data-desc="Rangkaian bimbingan matematika tingkat SMP sederajat untuk persiapan seleksi tahun 2026. Fokus kelas aktif berada pada persiapan materi olimpiade tingkat Provinsi (OSN-P)."
+                         data-syllabus="&lt;ul&gt;&lt;li&gt;Aljabar (Fungsi Kuadrat, Sistem Persamaan, Pertidaksamaan)&lt;/li&gt;&lt;li&gt;Geometri (Teorema Ceva, Menelaus, Trigonometri Dasar, Kesebangunan)&lt;/li&gt;&lt;li&gt;Teori Bilangan (Modulo, Persamaan Diophantine, Fungsi Euler)&lt;/li&gt;&lt;li&gt;Kombinatorika (Permutasi &amp; Kombinasi, Prinsip Inklusi-Eksklusi)&lt;/li&gt;&lt;/ul&gt;"
+                         data-schedule="Setiap Selasa &amp; Kamis pukul 16.00 - 17.30 WIB"
+                         data-price="Rp 400.000 / bulan (4x Pertemuan)"
+                         data-register="daftar-to.html?mapel=osn-mtk-smp">
+                        <div class="card-icon" style="width: 48px; height: 48px; font-size: 1.25rem; margin-bottom: 1rem;"><i class="fa-solid fa-square-root-variable"></i></div>
+                        <span class="subject-badge osn">Rangkaian Kelas OSN-P 2026</span>
+                        <h3>OSN-P 2026 Mat SMP</h3>
+                        <div class="card-meetings">4x Pertemuan Bimbingan</div>
+                        <div class="card-price">Rp 400.000 <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">/ bulan</span></div>
+                        <p style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 1.25rem;">Bimbingan matematika SMP tingkat lanjut persiapan OSN-P (Provinsi). Pembahasan konsep mendalam, latihan variasi, dan evaluasi bulanan.</p>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top: auto; border-top: 1px solid var(--border); padding-top: 10px;">
+                            <span style="font-size:0.8rem; font-weight:700; color:var(--primary);"><i class="fa-regular fa-clock"></i> Selasa &amp; Kamis</span>
+                            <span style="font-size:0.8rem; font-weight:700; color:var(--cta);">Detail &amp; Silabus <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- OSN-P 2026 IPA SD -->
+                    <div class="card" onclick="openSyllabusModal(this)" 
+                         data-sequence-type="osn-2026"
+                         data-title="OSN-P 2026 IPA SD"
+                         data-desc="Rangkaian pembinaan olimpiade sains terpadu SD (Fisika &amp; Biologi) untuk tahun 2026. Saat ini bimbingan masuk ke tahap persiapan seleksi Provinsi (OSN-P)."
+                         data-syllabus="&lt;ul&gt;&lt;li&gt;Biologi (Klasifikasi Makhluk Hidup, Anatomi Hewan &amp; Tumbuhan, Ekologi)&lt;/li&gt;&lt;li&gt;Fisika Dasar (Pengukuran, Gaya, Usaha &amp; Energi, Suhu &amp; Kalor)&lt;/li&gt;&lt;li&gt;Astronomi &amp; Kebumian Dasar (Tata Surya, Rotasi &amp; Revolusi Bumi)&lt;/li&gt;&lt;li&gt;Praktikum Mandiri &amp; Drilling Soal Eksperimen OSN&lt;/li&gt;&lt;/ul&gt;"
+                         data-schedule="Setiap Rabu &amp; Jumat pukul 14.30 - 16.00 WIB"
+                         data-price="Rp 350.000 / bulan (4x Pertemuan)"
+                         data-register="daftar-to.html?mapel=osn-ipa-sd">
+                        <div class="card-icon" style="width: 48px; height: 48px; font-size: 1.25rem; margin-bottom: 1rem;"><i class="fa-solid fa-dna"></i></div>
+                        <span class="subject-badge osn">Rangkaian Kelas OSN-P 2026</span>
+                        <h3>OSN-P 2026 IPA SD</h3>
+                        <div class="card-meetings">4x Pertemuan Bimbingan</div>
+                        <div class="card-price">Rp 350.000 <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">/ bulan</span></div>
+                        <p style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 1.25rem;">Pembinaan sains terpadu (Fisika &amp; Biologi) tingkat provinsi (OSN-P). Termasuk Modul Premium, rekaman meet, dan TO akhir bulan.</p>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top: auto; border-top: 1px solid var(--border); padding-top: 10px;">
+                            <span style="font-size:0.8rem; font-weight:700; color:var(--primary);"><i class="fa-regular fa-clock"></i> Rabu &amp; Jumat</span>
+                            <span style="font-size:0.8rem; font-weight:700; color:var(--cta);">Detail &amp; Silabus <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- OSN-P 2026 IPA SMP -->
+                    <div class="card" onclick="openSyllabusModal(this)" 
+                         data-sequence-type="osn-2026"
+                         data-title="OSN-P 2026 IPA SMP"
+                         data-desc="Rangkaian bimbingan intensif IPA terpadu SMP (Fisika, Biologi, &amp; Kimia) untuk tahun 2026. Pembinaan fokus pada materi seleksi tingkat Provinsi (OSN-P)."
+                         data-syllabus="&lt;ul&gt;&lt;li&gt;Fisika (Mekanika, Fluida, Termodinamika, Gelombang &amp; Optik, Listrik Magnet)&lt;/li&gt;&lt;li&gt;Biologi (Sel &amp; Jaringan, Fisiologi Manusia, Genetika, Evolusi, Ekosistem)&lt;/li&gt;&lt;li&gt;Kimia Dasar (Zat &amp; Wujudnya, Atom &amp; Molekul, Reaksi Kimia Sederhana)&lt;/li&gt;&lt;/ul&gt;"
+                         data-schedule="Setiap Senin &amp; Jumat pukul 16.00 - 17.30 WIB"
+                         data-price="Rp 400.000 / bulan (4x Pertemuan)"
+                         data-register="daftar-to.html?mapel=osn-ipa-smp">
+                        <div class="card-icon" style="width: 48px; height: 48px; font-size: 1.25rem; margin-bottom: 1rem;"><i class="fa-solid fa-flask"></i></div>
+                        <span class="subject-badge osn">Rangkaian Kelas OSN-P 2026</span>
+                        <h3>OSN-P 2026 IPA SMP</h3>
+                        <div class="card-meetings">4x Pertemuan Bimbingan</div>
+                        <div class="card-price">Rp 400.000 <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">/ bulan</span></div>
+                        <p style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 1.25rem;">Pembinaan terpadu Fisika, Biologi, &amp; Kimia tingkat provinsi (OSN-P). Mengupas teori mendalam, pembahasan logika soal, dan rapor kompetensi.</p>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top: auto; border-top: 1px solid var(--border); padding-top: 10px;">
+                            <span style="font-size:0.8rem; font-weight:700; color:var(--primary);"><i class="fa-regular fa-clock"></i> Senin &amp; Jumat</span>
+                            <span style="font-size:0.8rem; font-weight:700; color:var(--cta);">Detail &amp; Silabus <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- OSN-K 2027 Mat SMA -->
+                    <div class="card" onclick="openSyllabusModal(this)" 
+                         data-sequence-type="osn-2027"
+                         data-title="OSN-K 2027 Matematika SMA"
+                         data-desc="Rangkaian persiapan bimbingan kompetisi matematika tingkat SMA untuk tahun 2027. Kelas aktif yang saat ini berjalan adalah Kelas Persiapan OSN-K (Jenjang Pemula)."
+                         data-syllabus="&lt;ul&gt;&lt;li&gt;Dasar Aljabar (Polinom, Sistem Persamaan, Himpunan)&lt;/li&gt;&lt;li&gt;Teori Bilangan (Keterbagian, Fungsi Modulo)&lt;/li&gt;&lt;li&gt;Geometri Dasar (Segitiga, Teorema Pythagoras, Sudut &amp; Lingkaran)&lt;/li&gt;&lt;li&gt;Kombinatorika (Aturan Penjumlahan &amp; Perkalian, Peluang Klasik)&lt;/li&gt;&lt;/ul&gt;"
+                         data-schedule="Setiap Sabtu pukul 09.00 - 12.00 WIB"
+                         data-price="Hubungi Admin (Kelas Khusus)"
+                         data-register="daftar-to.html?mapel=osn-mtk-sma">
+                        <div class="card-icon" style="width: 48px; height: 48px; font-size: 1.25rem; margin-bottom: 1rem;"><i class="fa-solid fa-infinity"></i></div>
+                        <span class="subject-badge online">Rangkaian Kelas OSN-K 2027</span>
+                        <h3>OSN-K 2027 Mat SMA</h3>
+                        <div class="card-meetings">4x Pertemuan Bimbingan</div>
+                        <div class="card-price">Hubungi Admin <span style="font-size: 0.8rem; font-weight: normal; color: var(--text-muted);">/ kelas khusus</span></div>
+                        <p style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 1.25rem;">Bimbingan matematika SMA pemula untuk persiapan OSN-K (Kabupaten) 2027. Konsep materi dasar terstruktur dan bimbingan intensif.</p>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-top: auto; border-top: 1px solid var(--border); padding-top: 10px;">
+                            <span style="font-size:0.8rem; font-weight:700; color:var(--primary);"><i class="fa-regular fa-clock"></i> Sabtu Pagi</span>
+                            <span style="font-size:0.8rem; font-weight:700; color:var(--cta);">Detail &amp; Silabus <i class="fa-solid fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Try Out Online (CBT) OSN-P -->
+        <section id="to-cbt-provinsi" style="background-color: var(--bg-alt); padding: 2.25rem 0 !important; border-top: 1px solid var(--border);">
+            <div class="container">
+                <div class="section-header">
+                    <span style="font-weight: 700; font-size: 0.85rem; color: var(--cta); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 8px;">
+                        <i class="fa-solid fa-desktop"></i> Platform CBT LBB Immanuel
+                    </span>
+                    <h2>Simulasi Try Out Online OSN-P</h2>
+                    <p>Uji kesiapan akademik siswa dengan simulasi ujian berbasis komputer (CBT) khusus persiapan menghadapi seleksi OSN tingkat Provinsi (OSN-P) tahun ini.</p>
+                </div>
+                
+                <!-- Keunggulan Try Out CBT -->
+                <div class="to-advantages-grid">
+                    <div class="to-advantage-item">
+                        <i class="fa-solid fa-star"></i>
+                        <div>
+                            <h4>Soal Unggul Setara OSN Asli</h4>
+                            <p>Bank soal olimpiade terkurasi dengan bobot, logika, dan tingkat kesulitan yang setara dengan soal OSN asli dari Puspresnas.</p>
+                        </div>
+                    </div>
+                    <div class="to-advantage-item">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <div>
+                            <h4>CBT Modern Standar Nasional</h4>
+                            <p>Antarmuka CBT modern yang didesain agar sesuai dengan sistem CBT Puspresnas asli untuk membiasakan mental anak saat ujian.</p>
+                        </div>
+                    </div>
+                    <div class="to-advantage-item">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        <div>
+                            <h4>Penilaian &amp; Silabus Akurat</h4>
+                            <p>Sistem penilaian bobot nilai dan materi soal sepenuhnya terarah mengikuti silabus dan kisi-kisi resmi OSN-P terbaru.</p>
+                        </div>
+                    </div>
+                    <div class="to-advantage-item">
+                        <i class="fa-solid fa-users"></i>
+                        <div>
+                            <h4>Grup Relasi Ortu &amp; Peserta</h4>
+                            <p>Akses komunitas koordinasi antar orang tua dan peserta se-Indonesia untuk berbagi informasi &amp; relasi seputar kompetisi sains.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pricing & Upsell Highlight Ribbon -->
+                <div class="pricing-ribbon">
+                    <div class="pricing-ribbon-col price-side">
+                        <span class="ribbon-label"><i class="fa-solid fa-tags"></i> Investasi</span>
+                        <span class="ribbon-price-text">Biaya Pendaftaran: <strong class="ribbon-price-badge">Rp 20.000</strong> / mapel</span>
+                    </div>
+                    <div class="pricing-ribbon-divider"></div>
+                    <div class="pricing-ribbon-col promo-side">
+                        <i class="fa-solid fa-gift ribbon-promo-icon"></i>
+                        <span><strong>GRATIS 100%</strong> khusus siswa aktif Kelas Online LBB Immanuel!</span>
+                    </div>
+                </div>
+
+                <div class="to-grid">
+                    <!-- TO OSN-P Mat SD -->
+                    <div class="to-card-premium to-sd">
+                        <div class="to-card-icon-box">
+                            <i class="fa-solid fa-calculator"></i>
+                        </div>
+                        <span class="subject-badge osn" style="align-self: flex-start; margin-bottom: 0.75rem; font-size: 0.75rem;">OSN-P Ready</span>
+                        <h3>TO OSN-P Matematika SD</h3>
+                        <p>Simulasi ujian Matematika SD tingkat provinsi dengan bank soal olimpiade terkurasi.</p>
+                        <ul class="to-features-list">
+                            <li><i class="fa-solid fa-circle-check"></i> 120 Menit Waktu Ujian</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Soal Isian Singkat &amp; Uraian</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Kunci Jawaban &amp; Pembahasan PDF</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Rapor Nilai &amp; Ranking Nasional</li>
+                        </ul>
+                        <a href="daftar-to.html?mapel=osn-mtk-sd" class="btn btn-cta" style="width: 100%; font-weight: bold; margin-top: auto; box-shadow: 0 4px 10px rgba(249, 115, 22, 0.15);">Ikuti Try Out <i class="fa-solid fa-arrow-right" style="margin-left: 5px;"></i></a>
+                    </div>
+
+                    <!-- TO OSN-P IPA SD -->
+                    <div class="to-card-premium to-sd">
+                        <div class="to-card-icon-box">
+                            <i class="fa-solid fa-dna"></i>
+                        </div>
+                        <span class="subject-badge osn" style="align-self: flex-start; margin-bottom: 0.75rem; font-size: 0.75rem;">OSN-P Ready</span>
+                        <h3>TO OSN-P IPA SD</h3>
+                        <p>Latihan simulasi IPA Terpadu SD tingkat provinsi untuk materi fisika &amp; biologi dasar.</p>
+                        <ul class="to-features-list">
+                            <li><i class="fa-solid fa-circle-check"></i> 120 Menit Waktu Ujian</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Soal Pilihan Ganda &amp; Esai</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Kunci Jawaban &amp; Pembahasan PDF</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Rapor Nilai &amp; Ranking Nasional</li>
+                        </ul>
+                        <a href="daftar-to.html?mapel=osn-ipa-sd" class="btn btn-cta" style="width: 100%; font-weight: bold; margin-top: auto; box-shadow: 0 4px 10px rgba(249, 115, 22, 0.15);">Ikuti Try Out <i class="fa-solid fa-arrow-right" style="margin-left: 5px;"></i></a>
+                    </div>
+
+                    <!-- TO OSN-P Mat SMP -->
+                    <div class="to-card-premium to-smp">
+                        <div class="to-card-icon-box">
+                            <i class="fa-solid fa-square-root-variable"></i>
+                        </div>
+                        <span class="subject-badge osn" style="align-self: flex-start; margin-bottom: 0.75rem; font-size: 0.75rem;">OSN-P Ready</span>
+                        <h3>TO OSN-P Matematika SMP</h3>
+                        <p>Simulasi ujian Matematika SMP tingkat provinsi untuk menguji pemahaman aljabar &amp; geometri lanjut.</p>
+                        <ul class="to-features-list">
+                            <li><i class="fa-solid fa-circle-check"></i> 120 Menit Waktu Ujian</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Soal Isian Singkat &amp; Uraian</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Kunci Jawaban &amp; Pembahasan PDF</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Rapor Nilai &amp; Ranking Nasional</li>
+                        </ul>
+                        <a href="daftar-to.html?mapel=osn-mtk-smp" class="btn btn-cta" style="width: 100%; font-weight: bold; margin-top: auto; box-shadow: 0 4px 10px rgba(249, 115, 22, 0.15);">Ikuti Try Out <i class="fa-solid fa-arrow-right" style="margin-left: 5px;"></i></a>
+                    </div>
+
+                    <!-- TO OSN-P IPA SMP -->
+                    <div class="to-card-premium to-smp">
+                        <div class="to-card-icon-box">
+                            <i class="fa-solid fa-flask"></i>
+                        </div>
+                        <span class="subject-badge osn" style="align-self: flex-start; margin-bottom: 0.75rem; font-size: 0.75rem;">OSN-P Ready</span>
+                        <h3>TO OSN-P IPA SMP</h3>
+                        <p>Simulasi ujian IPA Terpadu tingkat SMP dengan standar soal fisika, biologi, &amp; kimia olimpiade.</p>
+                        <ul class="to-features-list">
+                            <li><i class="fa-solid fa-circle-check"></i> 120 Menit Waktu Ujian</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Soal Pilihan Ganda &amp; Esai</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Kunci Jawaban &amp; Pembahasan PDF</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Rapor Nilai &amp; Ranking Nasional</li>
+                        </ul>
+                        <a href="daftar-to.html?mapel=osn-ipa-smp" class="btn btn-cta" style="width: 100%; font-weight: bold; margin-top: auto; box-shadow: 0 4px 10px rgba(249, 115, 22, 0.15);">Ikuti Try Out <i class="fa-solid fa-arrow-right" style="margin-left: 5px;"></i></a>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 3.5rem;">
+                    <a href="https://wa.me/62816551929?text=Halo%20LBB%20Immanuel,%20saya%20ingin%20tanya%20mengenai%20simulasi%20Try%20Out%20dan%20kelas%20online" class="btn btn-outline" style="padding: 1rem 3rem; font-size: 1.05rem; box-shadow: var(--shadow-sm); gap: 8px;" target="_blank">
+                        <i class="fa-brands fa-whatsapp" style="font-size: 1.25rem; color: var(--primary);"></i> Tanya Admin / Konsultasi via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: FAQ seputar OSN-P -->
+        <section class="faq-section">
+            <div class="container">
+                <div class="section-header">
+                    <span style="font-weight: 700; font-size: 0.85rem; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 8px;">
+                        <i class="fa-solid fa-circle-question"></i> Pertanyaan Umum
+                    </span>
+                    <h2>FAQ Seputar OSN-P</h2>
+                    <p>Informasi lengkap terkait bimbingan belajar online dan sistem pelaksanaan Try Out CBT OSN-P LBB Immanuel.</p>
+                </div>
+                
+                <div class="faq-container">
+                    <!-- Q1 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Bagaimana cara mendaftar dan mengikuti Try Out CBT OSN-P?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer">
+                                <p>Anda hanya perlu memilih salah satu bidang try out di atas, klik tombol "Ikuti Try Out", lalu isi formulir pendaftaran. Setelah pendaftaran terverifikasi, Anda akan mendapatkan akses ke platform CBT dan link resmi untuk bergabung ke Grup WhatsApp peserta guna mendapatkan koordinasi pelaksanaan ujian.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Q2 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Berapa biaya pendaftaran Try Out OSN-P ini?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer">
+                                <p>Biaya pendaftaran Try Out CBT OSN-P di LBB Immanuel adalah <strong>flat Rp 20.000 per mata pelajaran</strong>. Pembayaran dilakukan secara mudah menggunakan pemindaian QRIS resmi LBB Immanuel pada halaman pendaftaran. Kami tidak menyediakan jalur gratis untuk pendaftaran TO ini.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Q3 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Apakah bimbingan kelas online interaktif live menggunakan Google Meet?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer">
+                                <p>Ya! Bimbingan kelas online (Live Class) kami lakukan secara langsung via Google Meet or Zoom. Pembelajaran bersifat interaktif satu arah (pembahasan mendalam oleh tentor selama 1 jam), sehingga siswa dapat mendalami konsep secara terfokus tanpa terganggu gangguan suara di kelas.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Q4 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Apakah ada rekaman video jika siswa berhalangan hadir di kelas online?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer">
+                                <p>Tentu saja. Setiap sesi Live Class direkam secara otomatis. Siswa yang berhalangan hadir atau ingin mengulang materi dapat mengakses link rekaman video pembelajaran kapan saja melalui portal belajar siswa.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Apakah ada try out susulan jika saya tertinggal jadwal pengerjaan?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer">
+                                <p>Setiap event try out CBT memiliki rentang waktu pengerjaan yang fleksibel (biasanya 2-3 hari). Peserta dibebaskan memilih waktu luang dalam rentang tersebut. Jika rentang waktu event telah berakhir, sistem otomatis ditutup dan tidak ada ujian susulan.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Bagaimana sistem koordinasi setelah saya melakukan pendaftaran?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer">
+                                <p>Setelah bukti transfer QRIS Anda diverifikasi oleh sistem, Anda akan mendapatkan link untuk bergabung ke Grup WhatsApp peserta. Seluruh pengumuman jadwal, token ujian CBT, hingga pembagian dokumen PDF solusi latihan akan disampaikan melalui grup tersebut.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Apakah modul latihan premium dibagikan dalam bentuk cetak atau digital?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer">
+                                <p>Untuk kelas bimbingan online, modul premium dibagikan dalam format digital (PDF) melalui grup WA koordinasi. Hal ini memudahkan materi untuk dipelajari secara interaktif dan dicetak mandiri oleh masing-masing siswa sesuai kebutuhan.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Apakah saya bisa mendaftar lebih dari satu mata pelajaran try out?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer">
+                                <p>Bisa. Namun, satu alamat email hanya dapat terdaftar untuk satu paket ujian di platform CBT. Jika Anda ingin mendaftar lebih dari satu mapel try out, silakan isi kembali formulir pendaftaran menggunakan email aktif yang berbeda untuk setiap mapel.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Apakah ada pembatasan kuota untuk pendaftaran Try Out CBT OSN-P?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer">
+                                <p>Tidak seperti kelas online bimbingan live yang dibatasi ketat 20 siswa per kelas, program Try Out CBT OSN-P berskala nasional ini terbuka lebar untuk umum tanpa pembatasan kuota peserta. Hal ini bertujuan agar data peringkat nasional yang dihasilkan menjadi lebih representatif.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q10 -->
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Bagaimana jika hasil try out saya kurang memuaskan, apakah ada pembinaan lanjutan?</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer">
+                                <p>LBB Immanuel menyediakan analisis lengkap rapor kompetensi nasional dari hasil try out Anda. Siswa yang membutuhkan perbaikan atau bimbingan intensif materi dipersilakan mendaftar ke Kelas Online OSN-P LBB Immanuel untuk dibina secara mendalam oleh para tentor medalis olimpiade sains kami.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Syllabus Modal -->
+    <div id="syllabus-modal" class="modal" onclick="closeModalOnOuterClick(event)">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Nama Program</h3>
+                <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                <div>
+                    <h4 style="font-size: 0.95rem; margin-bottom: 5px; color: var(--text-muted);"><i class="fa-solid fa-circle-info" style="color: var(--primary);"></i> Deskripsi Program</h4>
+                    <p id="modal-desc" style="font-size: 0.92rem; color: var(--text-main); margin: 0; line-height: 1.5;"></p>
+                </div>
+                
+                <!-- Investment & Schedule Info Side-by-Side -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; background-color: var(--bg-alt); padding: 12px 16px; border-radius: var(--radius-md); border: 1px solid var(--border);">
+                    <div>
+                        <h4 style="font-size: 0.85rem; margin-bottom: 4px; color: var(--text-muted);"><i class="fa-solid fa-tags" style="color: var(--cta);"></i> Investasi Belajar</h4>
+                        <p id="modal-price" style="font-size: 0.95rem; font-weight: bold; color: var(--cta); margin: 0;"></p>
+                    </div>
+                    <div>
+                        <h4 style="font-size: 0.85rem; margin-bottom: 4px; color: var(--text-muted);"><i class="fa-solid fa-calendar-days" style="color: var(--primary);"></i> Jadwal Pertemuan</h4>
+                        <p id="modal-schedule" style="font-size: 0.92rem; font-weight: 600; color: var(--text-main); margin: 0;"></p>
+                    </div>
+                </div>
+
+                <!-- Rangkaian Alur Kelas (Timeline) -->
+                <div>
+                    <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: var(--text-muted);"><i class="fa-solid fa-route" style="color: var(--primary);"></i> Rangkaian Alur Kelas</h4>
+                    <div id="modal-sequence-container"></div>
+                </div>
+                
+                <div>
+                    <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: var(--text-muted);"><i class="fa-solid fa-book" style="color: var(--primary);"></i> Silabus Pembelajaran (Kelas Aktif)</h4>
+                    <div id="modal-syllabus" style="font-size: 0.92rem; color: var(--text-main); padding-left: 5px;"></div>
+                </div>
+                
+                <div style="border-top: 1px solid var(--border); padding-top: 1.25rem; display: flex; justify-content: flex-end; gap: 10px;">
+                    <button class="btn btn-outline" onclick="closeModal()">Tutup</button>
+                    <a href="#" id="modal-reg-btn" class="btn btn-primary">Daftar Sekarang</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/62816551929?text=Halo%20LBB%20Immanuel,%20saya%20tertarik%20untuk%20bertanya%20mengenai%20program%20bimbingan%20belajar" class="floating-whatsapp" target="_blank" title="Hubungi Kami Via WhatsApp" aria-label="WhatsApp Contact Button">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <h3>LBB Immanuel</h3>
+                <p>Lembaga bimbingan belajar terpercaya sejak 1998. Menyediakan kelas tatap muka langsung di Malang dan kelas online interaktif persiapan ujian serta olimpiade sains (OSN).</p>
+                <div class="footer-socials">
+                    <a href="https://www.youtube.com/c/LBBImmanuel_Malang" class="footer-social-link" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://www.instagram.com/lbbimmanuel" class="footer-social-link" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-title">Program Kami</h4>
+                <ul class="footer-links">
+                    <li><a href="kelas-online.html">Les SD Malang</a></li>
+                    <li><a href="kelas-online.html">Les SMP Malang</a></li>
+                    <li><a href="kelas-online.html">Les SMA Malang</a></li>
+                    <li><a href="kelas-online.html">Les Olimpiade Malang</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Tautan Berguna</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Halaman Utama</a></li>
+                    <li><a href="kelas-online.html">Etalase Kelas Online</a></li>
+                    <li><a href="daftar-to.html">Pendaftaran Try Out</a></li>
+                    <li><a href="blog/index.html">Blog & Soal Interaktif</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 LBB Immanuel Malang. Hak Cipta Dilindungi Undang-Undang.</p>
+            <p>Built with Jamstack Technology &hearts;</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Script -->
+    <script>
+        const modal = document.getElementById('syllabus-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDesc = document.getElementById('modal-desc');
+        const modalSyllabus = document.getElementById('modal-syllabus');
+        const modalSchedule = document.getElementById('modal-schedule');
+        const modalPrice = document.getElementById('modal-price');
+        const modalRegBtn = document.getElementById('modal-reg-btn');
+        const modalSequenceContainer = document.getElementById('modal-sequence-container');
+
+        function openSyllabusModal(card) {
+            modalTitle.innerText = card.getAttribute('data-title');
+            modalDesc.innerText = card.getAttribute('data-desc');
+            modalSyllabus.innerHTML = card.getAttribute('data-syllabus');
+            modalSchedule.innerText = card.getAttribute('data-schedule');
+            modalPrice.innerText = card.getAttribute('data-price') || '-';
+            modalRegBtn.href = card.getAttribute('data-register');
+            
+            const seqType = card.getAttribute('data-sequence-type');
+            if (seqType === 'osn-2026') {
+                modalSequenceContainer.innerHTML = `
+                    <div class="osn-timeline">
+                        <div class="osn-timeline-step completed">
+                            <div class="osn-timeline-badge"><i class="fa-solid fa-check"></i></div>
+                            <div class="osn-timeline-content">
+                                <div class="osn-timeline-title">
+                                    <span>Kelas Persiapan OSN-K 2026</span>
+                                    <span class="status-indicator completed"><i class="fa-solid fa-circle-check"></i> Selesai</span>
+                                </div>
+                                <p class="osn-timeline-desc">Bimbingan intensif seleksi tingkat kabupaten/kota (sudah terlaksana).</p>
+                            </div>
+                        </div>
+                        <div class="osn-timeline-step active">
+                            <div class="osn-timeline-badge"><i class="fa-solid fa-arrow-right"></i></div>
+                            <div class="osn-timeline-content">
+                                <div class="osn-timeline-title">
+                                    <span>Kelas Persiapan OSN-P 2026 (Kelas Aktif)</span>
+                                    <span class="status-indicator active"><i class="fa-solid fa-bolt"></i> Sedang Berlangsung</span>
+                                </div>
+                                <p class="osn-timeline-desc">Pembinaan materi tingkat lanjut persiapan seleksi provinsi. <strong>Pendaftaran Sedang Dibuka!</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (seqType === 'osn-2027') {
+                modalSequenceContainer.innerHTML = `
+                    <div class="osn-timeline">
+                        <div class="osn-timeline-step active">
+                            <div class="osn-timeline-badge"><i class="fa-solid fa-unlock-keyhole"></i></div>
+                            <div class="osn-timeline-content">
+                                <div class="osn-timeline-title">
+                                    <span>Kelas Persiapan OSN-K 2027 (Jenjang Pemula)</span>
+                                    <span class="status-indicator active"><i class="fa-solid fa-door-open"></i> Sedang Dibuka</span>
+                                </div>
+                                <p class="osn-timeline-desc">Bimbingan pengenalan konsep dasar matematika olimpiade SMA. <strong>Pendaftaran Dibuka!</strong></p>
+                            </div>
+                        </div>
+                        <div class="osn-timeline-step coming-soon">
+                            <div class="osn-timeline-badge"><i class="fa-solid fa-lock"></i></div>
+                            <div class="osn-timeline-content">
+                                <div class="osn-timeline-title">
+                                    <span>Kelas Persiapan OSN-P 2027</span>
+                                    <span class="status-indicator coming-soon"><i class="fa-solid fa-hourglass-half"></i> Segera Hadir</span>
+                                </div>
+                                <p class="osn-timeline-desc">Pembinaan tingkat lanjut persiapan tingkat provinsi (segera hadir setelah seleksi OSN-K 2027).</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                modalSequenceContainer.innerHTML = '';
+            }
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // prevent background scrolling
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function closeModalOnOuterClick(event) {
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // FAQ Accordion Interaction wrapped in DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', () => {
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                if (question) {
+                    question.addEventListener('click', () => {
+                        const isActive = item.classList.contains('active');
+                        faqItems.forEach(i => i.classList.remove('active'));
+                        if (!isActive) {
+                            item.classList.add('active');
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

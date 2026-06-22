@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LBB Immanuel - Blogger-Clone CMS</title>
+  
+  <!-- CSS Dependencies -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  
+  <!-- Markdown Renderer for Live Preview -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blogger: {
+              orange: '#f57c00',
+              hover: '#e65100',
+              bg: '#f8f9fa',
+              sidebar: '#ffffff',
+              border: '#e0e0e0',
+              text: '#3c4043'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--blogger-bg);
+      color: var(--blogger-text);
+    }
+    /* Blogger style sidebar active state */
+    .menu-item.active {
+      background-color: #feede0;
+      color: var(--blogger-orange);
+      font-weight: 600;
+      border-top-right-radius: 24px;
+      border-bottom-right-radius: 24px;
+    }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+  </style>
+</head>
+<body class="bg-blogger-bg h-screen flex flex-col overflow-hidden">
+
+  <!-- ==================== CONNECT DIRECTORY SCREEN ==================== -->
+  <div id="connect-screen" class="flex-1 flex flex-col items-center justify-center p-6 bg-slate-50">
+    <div class="max-w-md w-full bg-white rounded-xl shadow-lg border border-slate-200 p-8 text-center">
+      <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-6 text-blogger-orange text-4xl">
+        <i class="fa-solid fa-square-rss"></i>
+      </div>
+      <h1 class="text-2xl font-bold text-slate-800 mb-2">LBB Immanuel CMS</h1>
+      <p class="text-slate-500 mb-8 text-sm leading-relaxed">
+        Selamat datang di Portal Editor Blog & Kuis LBB Immanuel. Hubungkan folder utama project Anda di komputer untuk mengelola postingan secara lokal.
+      </p>
+      
+      <button id="btn-connect-dir" class="w-full bg-blogger-orange hover:bg-blogger-hover text-white font-semibold py-3 px-6 rounded-lg shadow transition flex items-center justify-center gap-3">
+        <i class="fa-regular fa-folder-open text-lg"></i>
+        Hubungkan Folder Project
+      </button>
+      
+      <div class="mt-8 text-left text-xs text-slate-400 border-t border-slate-100 pt-6">
+        <p class="font-medium text-slate-500 mb-1">Catatan Keamanan & Browser:</p>
+        <ul class="list-disc pl-4 space-y-1">
+          <li>Gunakan browser **Google Chrome** atau **Microsoft Edge** terbaru.</li>
+          <li>CMS ini berjalan 100% lokal di browser Anda. Tidak ada data yang dikirim ke server pihak ketiga.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CMS WORKSPACE ==================== -->
+  <div id="cms-workspace" class="flex-1 flex overflow-hidden hidden">
+    
+    <!-- Left Sidebar (Identical to Blogger) -->
+    <aside class="w-64 bg-blogger-sidebar border-r border-blogger-border flex flex-col flex-shrink-0">
+      <!-- Brand Logo Header -->
+      <div class="h-16 flex items-center gap-3 px-6 border-b border-blogger-border">
+        <span class="text-blogger-orange text-3xl"><i class="fa-solid fa-square-rss"></i></span>
+        <span class="font-bold text-slate-800 text-lg tracking-tight">Immanuel CMS</span>
+      </div>
+      
+      <!-- New Post Button -->
+      <div class="p-4">
+        <button id="btn-new-post-sidebar" class="w-full bg-blogger-orange hover:bg-blogger-hover text-white font-semibold py-2.5 px-4 rounded-full shadow-sm hover:shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-plus"></i>
+          <span>Postingan Baru</span>
+        </button>
+      </div>
+      
+      <!-- Nav Links -->
+      <nav class="flex-1 space-y-1 pr-4">
+        <button id="menu-posts" class="menu-item active w-full flex items-center gap-4 py-3 px-6 text-left text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+          <i class="fa-solid fa-file-lines text-lg w-5 text-center"></i>
+          <span>Postingan</span>
+        </button>
+        <button id="menu-settings" class="menu-item w-full flex items-center gap-4 py-3 px-6 text-left text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition">
+          <i class="fa-solid fa-gear text-lg w-5 text-center"></i>
+          <span>Setelan</span>
+        </button>
+      </nav>
+
+      <!-- Project Path Status Footer -->
+      <div class="p-4 bg-slate-50 border-t border-blogger-border text-xs text-slate-400 truncate">
+        <i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i>
+        <span id="project-path-text" title="">Folder terhubung</span>
+      </div>
+    </aside>
+
+    <!-- Right Workspace Area -->
+    <main class="flex-1 flex flex-col overflow-hidden bg-white">
+      
+      <!-- ==================== VIEW 1: POSTS LIST (DASHBOARD) ==================== -->
+      <div id="view-dashboard" class="flex-1 flex flex-col overflow-hidden">
+        <!-- Dashboard Top Toolbar -->
+        <header class="h-16 border-b border-blogger-border flex items-center justify-between px-8 bg-white flex-shrink-0">
+          <div class="relative w-96">
+            <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </span>
+            <input type="text" id="search-posts-input" placeholder="Cari postingan..." class="w-full pl-10 pr-4 py-2 border border-slate-300 rounded-md focus:outline-none focus:border-blogger-orange text-sm transition" />
+          </div>
+          
+          <div class="flex items-center gap-3">
+            <button id="btn-refresh" class="p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-full transition" title="Refresh Daftar">
+              <i class="fa-solid fa-rotate"></i>
+            </button>
+          </div>
+        </header>
+
+        <!-- Posts List Area -->
+        <div class="flex-1 overflow-y-auto px-8 py-6">
+          <div class="bg-white rounded-lg border border-blogger-border overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-blogger-border text-xs font-bold text-slate-500 uppercase tracking-wider">
+                  <th class="px-6 py-4">Judul</th>
+                  <th class="px-6 py-4 w-40">Tipe</th>
+                  <th class="px-6 py-4 w-48">Label (Kategori)</th>
+                  <th class="px-6 py-4 w-40">Tanggal</th>
+                  <th class="px-6 py-4 w-32 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="posts-table-body" class="divide-y divide-blogger-border text-sm text-slate-600">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+            
+            <!-- Empty state -->
+            <div id="posts-empty-state" class="p-16 text-center hidden">
+              <div class="text-slate-300 text-5xl mb-4"><i class="fa-regular fa-folder-open"></i></div>
+              <h3 class="font-bold text-slate-700 text-lg mb-1">Belum ada postingan</h3>
+              <p class="text-slate-400 text-sm">Klik tombol "Postingan Baru" untuk menulis materi atau kuis pertamamu.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 2: EDITOR (90% IDENTICAL BLOGGER) ==================== -->
+      <div id="view-editor" class="flex-1 flex flex-col overflow-hidden hidden">
+        <!-- Editor Top Navbar -->
+        <header class="h-16 border-b border-blogger-border flex items-center justify-between px-6 bg-white flex-shrink-0">
+          <div class="flex items-center gap-4 flex-1">
+            <button id="btn-editor-back" class="p-2 text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-full transition" title="Kembali">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <input type="text" id="editor-title-input" placeholder="Judul Postingan" class="flex-1 font-bold text-slate-800 text-lg border-b border-transparent hover:border-slate-300 focus:border-blogger-orange focus:outline-none py-1 transition" />
+          </div>
+          
+          <div class="flex items-center gap-3 ml-4">
+            <button id="btn-editor-preview-toggle" class="px-4 py-2 border border-slate-300 hover:bg-slate-50 text-slate-600 rounded-md font-semibold text-sm transition">
+              <i class="fa-regular fa-eye mr-1.5"></i>Pratinjau
+            </button>
+            <button id="btn-editor-save" class="px-5 py-2 bg-blogger-orange hover:bg-blogger-hover text-white rounded-md font-semibold text-sm transition shadow-sm">
+              <i class="fa-regular fa-floppy-disk mr-1.5"></i>Simpan
+            </button>
+          </div>
+        </header>
+
+        <!-- Editor Content Workspace Split Layout -->
+        <div class="flex-1 flex overflow-hidden">
+          
+          <!-- Left Main Pane: Editor Fields (70% Width) -->
+          <div class="flex-1 flex flex-col overflow-hidden border-r border-blogger-border p-6 bg-white">
+            
+            <!-- Tab Buttons (Tulis vs Preview) -->
+            <div class="flex border-b border-blogger-border mb-4 flex-shrink-0">
+              <button id="tab-write" class="border-b-2 border-blogger-orange text-blogger-orange font-semibold py-2.5 px-6 text-sm">
+                <i class="fa-solid fa-pen mr-2"></i>Tulis
+              </button>
+              <button id="tab-preview" class="border-b-2 border-transparent text-slate-500 hover:text-slate-800 py-2.5 px-6 text-sm">
+                <i class="fa-solid fa-magnifying-glass mr-2"></i>Pratinjau Live
+              </button>
+            </div>
+
+            <!-- TAB 1: WRITE CONTENT AREA -->
+            <div id="editor-write-container" class="flex-1 flex flex-col overflow-y-auto space-y-6 pr-2">
+              
+              <!-- DYNAMIC CONTENT: MATERI VIEW -->
+              <div id="editor-materi-view" class="space-y-6">
+                <div class="flex items-center justify-between">
+                  <h3 class="font-bold text-slate-800 text-md"><i class="fa-solid fa-layer-group text-sky-500 mr-2"></i>Bagian Materi (Sections)</h3>
+                  <button id="btn-add-section" class="text-xs bg-sky-50 hover:bg-sky-100 text-sky-600 border border-sky-200 px-3 py-1.5 rounded font-semibold transition">
+                    <i class="fa-solid fa-plus mr-1"></i>Tambah Bagian
+                  </button>
+                </div>
+                
+                <!-- Dynamic Sections List container -->
+                <div id="materi-sections-container" class="space-y-4">
+                  <!-- Section items render dynamically -->
+                </div>
+
+                <!-- Bibliography field -->
+                <div class="border border-slate-200 rounded-lg p-4 bg-slate-50">
+                  <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Daftar Pustaka (Bibliography)</label>
+                  <input type="text" id="editor-materi-biblio" placeholder="Contoh: Sartono, Budi. 2024. Matematika Kreatif. Malang: Penerbit Indah." class="w-full p-2.5 border border-slate-300 rounded focus:outline-none focus:border-blogger-orange text-sm" />
+                </div>
+              </div>
+
+              <!-- DYNAMIC CONTENT: KUIS VIEW -->
+              <div id="editor-kuis-view" class="space-y-6 hidden">
+                <div class="border border-amber-200 rounded-lg p-4 bg-amber-50 text-amber-800 text-xs leading-relaxed flex gap-3">
+                  <i class="fa-solid fa-triangle-exclamation text-base text-amber-500 flex-shrink-0 mt-0.5"></i>
+                  <div>
+                    <span class="font-bold">Panduan Pengisian Soal Kuis:</span> Masukkan seluruh daftar soal kuis sebagai format **JSON Array** di bawah ini. Hal ini jauh lebih cepat daripada mengisi form satu per satu. Pastikan format JSON Anda valid agar kuis dapat terkompilasi dengan sempurna.
+                  </div>
+                </div>
+
+                <!-- JSON Textarea -->
+                <div class="flex flex-col flex-1 border border-slate-300 rounded-lg overflow-hidden bg-white min-h-[300px]">
+                  <div class="bg-slate-100 px-4 py-2 border-b border-slate-200 flex items-center justify-between text-xs font-bold text-slate-500">
+                    <span>ARRAY PERTANYAAN (JSON FORMAT)</span>
+                    <div class="flex gap-2">
+                      <button id="btn-format-json" class="text-blogger-orange hover:text-blogger-hover font-bold"><i class="fa-solid fa-indent mr-1"></i>Format</button>
+                      <span class="text-slate-300">|</span>
+                      <button id="btn-validate-json" class="text-sky-600 hover:text-sky-700 font-bold"><i class="fa-solid fa-shield-check mr-1"></i>Validasi</button>
+                    </div>
+                  </div>
+                  <textarea id="editor-kuis-json" placeholder="[\n  {\n    &quot;question&quot;: &quot;Berapakah hasil dari 5 + 3?&quot;,\n    &quot;options&quot;: [&quot;6&quot;, &quot;7&quot;, &quot;8&quot;, &quot;9&quot;],\n    &quot;answer&quot;: &quot;c&quot;\n  }\n]" class="flex-grow p-4 font-mono text-xs focus:outline-none text-slate-700 bg-slate-50 min-h-[320px] resize-y"></textarea>
+                </div>
+
+                <!-- Template Snippet Reference -->
+                <div class="border border-slate-200 rounded-lg p-4 bg-slate-50">
+                  <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Contoh Struktur Template JSON:</label>
+                  <pre class="bg-slate-900 text-slate-300 text-2xs p-3 rounded overflow-x-auto leading-relaxed"><code>[
+  {
+    "question": "Pertanyaan soal di sini...",
+    "options": ["Pilihan A", "Pilihan B", "Pilihan C", "Pilihan D"],
+    "answer": "a" (huruf kecil: a, b, c, atau d)
+  }
+]</code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: LIVE PREVIEW HTML AREA -->
+            <div id="editor-preview-container" class="flex-1 overflow-y-auto hidden border border-slate-200 rounded-lg p-8 bg-slate-50 leading-relaxed prose max-w-none">
+              <!-- Rendered preview output -->
+            </div>
+
+          </div>
+
+          <!-- Right Sidebar: Post Settings (30% Width - Identical to Blogger Accordion) -->
+          <div class="w-80 overflow-y-auto bg-slate-50 flex flex-col p-4 flex-shrink-0 border-l border-blogger-border space-y-4">
+            <h3 class="font-bold text-xs text-slate-500 uppercase tracking-wider px-2"><i class="fa-solid fa-list-check mr-2"></i>Setelan Postingan</h3>
+            
+            <div class="space-y-3">
+              
+              <!-- Accordion 1: Tautan Permanen (Permalink) -->
+              <div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-2xs">
+                <button class="w-full text-left px-4 py-3 bg-white font-semibold text-slate-700 text-sm flex items-center justify-between hover:bg-slate-50 transition border-b border-slate-100">
+                  <span><i class="fa-solid fa-link text-slate-400 mr-2"></i>Tautan Permanen</span>
+                  <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-200"></i>
+                </button>
+                <div class="p-4 space-y-3 text-xs text-slate-600 bg-white">
+                  <div>
+                    <label class="flex items-center gap-2 mb-2 font-medium">
+                      <input type="radio" name="permalink-type" id="permalink-auto" checked />
+                      <span>Tautan permanen otomatis</span>
+                    </label>
+                    <label class="flex items-center gap-2 mb-3 font-medium">
+                      <input type="radio" name="permalink-type" id="permalink-custom" />
+                      <span>Tautan permanen khusus</span>
+                    </label>
+                  </div>
+                  <div class="space-y-2">
+                    <input type="text" id="editor-custom-permalink" placeholder="Nama file (contoh: latihan-aljabar-smp)" disabled class="w-full p-2 border border-slate-300 rounded focus:outline-none focus:border-blogger-orange text-xs disabled:bg-slate-50 disabled:text-slate-400 font-mono" />
+                    <p class="text-3xs text-slate-400 italic font-mono truncate" id="permalink-preview-text">/blog/id-permalink.html</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Accordion 2: Label (Kategori) -->
+              <div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-2xs">
+                <button class="w-full text-left px-4 py-3 bg-white font-semibold text-slate-700 text-sm flex items-center justify-between hover:bg-slate-50 transition border-b border-slate-100">
+                  <span><i class="fa-solid fa-tag text-slate-400 mr-2"></i>Label (Kategori)</span>
+                  <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-200"></i>
+                </button>
+                <div class="p-4 bg-white">
+                  <input type="text" id="editor-label" placeholder="Contoh: Matematika SMP, Fisika SMA" class="w-full p-2 border border-slate-300 rounded focus:outline-none focus:border-blogger-orange text-xs text-slate-600" />
+                  <p class="text-3xs text-slate-400 mt-1.5 leading-relaxed">Sesuaikan kategori mapel agar terkelompok di dashboard web utama.</p>
+                </div>
+              </div>
+
+              <!-- Accordion 3: Deskripsi Penelusuran (SEO) -->
+              <div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-2xs">
+                <button class="w-full text-left px-4 py-3 bg-white font-semibold text-slate-700 text-sm flex items-center justify-between hover:bg-slate-50 transition border-b border-slate-100">
+                  <span><i class="fa-solid fa-magnifying-glass text-slate-400 mr-2"></i>Deskripsi Penelusuran</span>
+                  <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-200"></i>
+                </button>
+                <div class="p-4 bg-white">
+                  <textarea id="editor-seo-desc" rows="3" placeholder="Tulis ringkasan singkat artikel pelajaran ini untuk hasil pencarian Google..." class="w-full p-2 border border-slate-300 rounded focus:outline-none focus:border-blogger-orange text-xs text-slate-600 resize-none"></textarea>
+                </div>
+              </div>
+
+              <!-- Accordion 4: Metadata Tambahan -->
+              <div class="bg-white border border-slate-200 rounded-lg overflow-hidden shadow-2xs">
+                <button class="w-full text-left px-4 py-3 bg-white font-semibold text-slate-700 text-sm flex items-center justify-between hover:bg-slate-50 transition border-b border-slate-100">
+                  <span><i class="fa-solid fa-list text-slate-400 mr-2"></i>Metadata Tambahan</span>
+                  <i class="fa-solid fa-chevron-down text-slate-400 text-xs transition-transform duration-200"></i>
+                </button>
+                <div class="p-4 bg-white space-y-3 text-xs text-slate-600">
+                  
+                  <!-- Content Type Dropdown -->
+                  <div>
+                    <label class="block font-medium mb-1">Tipe Konten</label>
+                    <select id="editor-meta-type" class="w-full p-2 border border-slate-300 rounded focus:outline-none focus:border-blogger-orange text-xs">
+                      <option value="materi">Materi Pelajaran</option>
+                      <option value="kuis">Kuis (Latihan Soal)</option>
+                    </select>
+                  </div>
+
+                  <!-- Author Field -->
+                  <div>
+                    <label class="block font-medium mb-1">Penulis</label>
+                    <input type="text" id="editor-meta-author" placeholder="Tim Akademik LBB" class="w-full p-2 border border-slate-300 rounded focus:outline-none text-xs" />
+                  </div>
+
+                  <!-- Read Time Field -->
+                  <div>
+                    <label class="block font-medium mb-1">Keterangan Baca/Soal</label>
+                    <input type="text" id="editor-meta-readtime" placeholder="contoh: 8 Menit Membaca, 30 Pertanyaan" class="w-full p-2 border border-slate-300 rounded focus:outline-none text-xs" />
+                  </div>
+
+                  <!-- Date Field -->
+                  <div>
+                    <label class="block font-medium mb-1">Tanggal</label>
+                    <input type="text" id="editor-meta-date" placeholder="contoh: 21 Juni 2026" class="w-full p-2 border border-slate-300 rounded focus:outline-none text-xs" />
+                  </div>
+
+                  <!-- Cover Image URL -->
+                  <div>
+                    <label class="block font-medium mb-1">Cover Image (URL)</label>
+                    <input type="text" id="editor-meta-image" placeholder="https://..." class="w-full p-2 border border-slate-300 rounded focus:outline-none text-xs" />
+                  </div>
+
+                  <!-- Mapel Icon Fontawesome -->
+                  <div>
+                    <label class="block font-medium mb-1">Ikon FontAwesome Mapel</label>
+                    <input type="text" id="editor-meta-icon" placeholder="contoh: fa-calculator" class="w-full p-2 border border-slate-300 rounded focus:outline-none text-xs" />
+                  </div>
+
+                  <!-- Featured & Trending check boxes (Keep database properties but clean layout) -->
+                  <div class="pt-2 border-t border-slate-100 flex flex-col gap-2">
+                    <label class="flex items-center gap-2 font-medium">
+                      <input type="checkbox" id="editor-meta-featured" />
+                      <span>Slider Utama (Featured)</span>
+                    </label>
+                    <label class="flex items-center gap-2 font-medium">
+                      <input type="checkbox" id="editor-meta-trending" />
+                      <span>Trending Sidebar List</span>
+                    </label>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ==================== VIEW 3: SETTINGS ==================== -->
+      <div id="view-settings" class="flex-1 flex flex-col overflow-hidden hidden p-8">
+        <h2 class="text-xl font-bold text-slate-800 mb-6 border-b border-slate-200 pb-3">Pengaturan CMS & Penyimpanan</h2>
+        
+        <div class="max-w-2xl bg-white border border-slate-200 rounded-lg p-6 space-y-6 shadow-sm">
+          <!-- Folder Path Connection details -->
+          <div>
+            <h3 class="font-bold text-slate-700 text-sm mb-2">Hubungkan Folder Lokal</h3>
+            <p class="text-xs text-slate-500 mb-3 leading-relaxed">
+              Anda harus menghubungkan folder utama project LBB Immanuel Anda di komputer agar browser dapat membaca dan menulis berkas-berkas secara langsung.
+            </p>
+            <div class="flex items-center gap-3">
+              <button id="btn-reconnect-dir" class="bg-slate-100 border border-slate-300 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded text-xs font-semibold transition">
+                <i class="fa-regular fa-folder-open mr-1.5"></i>Ubah Folder Terhubung
+              </button>
+              <span id="settings-folder-status" class="text-xs text-emerald-600 font-medium"></span>
+            </div>
+          </div>
+
+          <!-- Decap CMS legacy config variables (Information section) -->
+          <div class="pt-6 border-t border-slate-200">
+            <h3 class="font-bold text-slate-700 text-sm mb-2">Kompilasi Manual</h3>
+            <p class="text-xs text-slate-500 mb-3 leading-relaxed">
+              CMS ini menyimpan tulisan dalam bentuk berkas data JSON. Untuk mempublikasikan dan menghasilkan file HTML halaman blog, Anda wajib menjalankan skrip kompilator melalui terminal:
+            </p>
+            <div class="bg-slate-900 text-slate-300 p-3 rounded text-xs font-mono select-all">
+              node build-blog.js
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Global JavaScript Client-Side Code -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      // Directory management variables
+      let projectDirHandle = null;
+      let postsDirHandle = null;
+      let allPosts = [];
+      let currentEditingPostFile = null; // Store file name being edited
+      let currentEditingPostData = null; // Original loaded data
+      
+      // DOM Elements Cache
+      const connectScreen = document.getElementById('connect-screen');
+      const cmsWorkspace = document.getElementById('cms-workspace');
+      
+      const btnConnectDir = document.getElementById('btn-connect-dir');
+      const btnReconnectDir = document.getElementById('btn-reconnect-dir');
+      const projectPathText = document.getElementById('project-path-text');
+      const settingsFolderStatus = document.getElementById('settings-folder-status');
+      
+      const viewDashboard = document.getElementById('view-dashboard');
+      const viewEditor = document.getElementById('view-editor');
+      const viewSettings = document.getElementById('view-settings');
+      
+      const menuPosts = document.getElementById('menu-posts');
+      const menuSettings = document.getElementById('menu-settings');
+      
+      const btnNewPostSidebar = document.getElementById('btn-new-post-sidebar');
+      const postsTableBody = document.getElementById('posts-table-body');
+      const postsEmptyState = document.getElementById('posts-empty-state');
+      const searchPostsInput = document.getElementById('search-posts-input');
+      const btnRefresh = document.getElementById('btn-refresh');
+      
+      // Editor DOM Elements
+      const btnEditorBack = document.getElementById('btn-editor-back');
+      const btnEditorSave = document.getElementById('btn-editor-save');
+      const btnEditorPreviewToggle = document.getElementById('btn-editor-preview-toggle');
+      
+      const editorTitleInput = document.getElementById('editor-title-input');
+      const tabWrite = document.getElementById('tab-write');
+      const tabPreview = document.getElementById('tab-preview');
+      const editorWriteContainer = document.getElementById('editor-write-container');
+      const editorPreviewContainer = document.getElementById('editor-preview-container');
+      
+      const editorMateriView = document.getElementById('editor-materi-view');
+      const editorKuisView = document.getElementById('editor-kuis-view');
+      const materiSectionsContainer = document.getElementById('materi-sections-container');
+      const btnAddSection = document.getElementById('btn-add-section');
+      const editorMateriBiblio = document.getElementById('editor-materi-biblio');
+      
+      const editorKuisJson = document.getElementById('editor-kuis-json');
+      const btnFormatJson = document.getElementById('btn-format-json');
+      const btnValidateJson = document.getElementById('btn-validate-json');
+      
+      // Editor Sidebar DOM Elements
+      const permalinkAuto = document.getElementById('permalink-auto');
+      const permalinkCustom = document.getElementById('permalink-custom');
+      const editorCustomPermalink = document.getElementById('editor-custom-permalink');
+      const permalinkPreviewText = document.getElementById('permalink-preview-text');
+      
+      const editorLabel = document.getElementById('editor-label');
+      const editorSeoDesc = document.getElementById('editor-seo-desc');
+      
+      const editorMetaType = document.getElementById('editor-meta-type');
+      const editorMetaAuthor = document.getElementById('editor-meta-author');
+      const editorMetaReadtime = document.getElementById('editor-meta-readtime');
+      const editorMetaDate = document.getElementById('editor-meta-date');
+      const editorMetaImage = document.getElementById('editor-meta-image');
+      const editorMetaIcon = document.getElementById('editor-meta-icon');
+      const editorMetaFeatured = document.getElementById('editor-meta-featured');
+      const editorMetaTrending = document.getElementById('editor-meta-trending');
+
+      // Setup Sidebar Accordion Toggles (just like Blogger sidebar)
+      document.querySelectorAll('.space-y-3 > div').forEach(box => {
+        const button = box.querySelector('button');
+        const contentPanel = box.querySelector('div');
+        const arrow = box.querySelector('.fa-chevron-down');
+        
+        if (button && contentPanel) {
+          button.addEventListener('click', () => {
+            const isHidden = contentPanel.classList.toggle('hidden');
+            if (arrow) {
+              arrow.style.transform = isHidden ? 'rotate(0deg)' : 'rotate(180deg)';
+            }
+          });
+          // Hide by default except first
+          if (box !== document.querySelectorAll('.space-y-3 > div')[0]) {
+            contentPanel.classList.add('hidden');
+            if (arrow) arrow.style.transform = 'rotate(0deg)';
+          } else {
+            arrow.style.transform = 'rotate(180deg)';
+          }
+        }
+      });
+
+      // Show specific views
+      function switchView(viewName) {
+        viewDashboard.classList.add('hidden');
+        viewEditor.classList.add('hidden');
+        viewSettings.classList.add('hidden');
+        
+        menuPosts.classList.remove('active');
+        menuSettings.classList.remove('active');
+
+        if (viewName === 'dashboard') {
+          viewDashboard.classList.remove('hidden');
+          menuPosts.classList.add('active');
+          loadPosts(); // reload table
+        } else if (viewName === 'editor') {
+          viewEditor.classList.remove('hidden');
+        } else if (viewName === 'settings') {
+          viewSettings.classList.remove('hidden');
+          menuSettings.classList.add('active');
+        }
+      }
+
+      menuPosts.addEventListener('click', () => switchView('dashboard'));
+      menuSettings.addEventListener('click', () => switchView('settings'));
+
+      // Skenario 1: Directory Handle request via File System Access API
+      async function connectDirectory() {
+        try {
+          // Ask for root directory of the project
+          projectDirHandle = await window.showDirectoryPicker({
+            mode: 'readwrite'
+          });
+          
+          // Access blog/posts subfolders
+          try {
+            const blogDir = await projectDirHandle.getDirectoryHandle('blog');
+            postsDirHandle = await blogDir.getDirectoryHandle('posts');
+          } catch (e) {
+            alert('Folder terhubung tidak memiliki subfolder "blog/posts/". Pastikan Anda memilih folder root project LBB Immanuel.');
+            return;
+          }
+
+          // Successfully connected
+          projectPathText.textContent = `Folder: ${projectDirHandle.name}`;
+          projectPathText.setAttribute('title', projectDirHandle.name);
+          settingsFolderStatus.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i>Terhubung ke <strong>${projectDirHandle.name}</strong>`;
+          
+          connectScreen.classList.add('hidden');
+          cmsWorkspace.classList.remove('hidden');
+          
+          switchView('dashboard');
+          
+        } catch (err) {
+          console.error(err);
+          if (err.name !== 'AbortError') {
+            alert('Gagal menghubungkan folder: ' + err.message);
+          }
+        }
+      }
+
+      btnConnectDir.addEventListener('click', connectDirectory);
+      btnReconnectDir.addEventListener('click', connectDirectory);
+
+      // Load all posts from local JSON files
+      async function loadPosts() {
+        if (!postsDirHandle) return;
+        
+        allPosts = [];
+        postsTableBody.innerHTML = '<tr><td colspan="5" class="px-6 py-8 text-center text-slate-400"><i class="fa-solid fa-spinner animate-spin mr-2"></i>Memuat artikel...</td></tr>';
+        postsEmptyState.classList.add('hidden');
+
+        try {
+          for await (const entry of postsDirHandle.values()) {
+            if (entry.kind === 'file' && entry.name.endsWith('.json')) {
+              const file = await entry.getFile();
+              const text = await file.text();
+              try {
+                const post = JSON.parse(text);
+                post._filename = entry.name;
+                allPosts.push(post);
+              } catch (parseErr) {
+                console.error(`Error parsing ${entry.name}:`, parseErr);
+              }
+            }
+          }
+
+          // Sort posts by date (simulating build-blog.js sorting)
+          allPosts.sort((a, b) => {
+            const dateA = a.date || '';
+            const dateB = b.date || '';
+            return dateB.localeCompare(dateA) || b.id.localeCompare(a.id);
+          });
+
+          renderPostsTable(allPosts);
+
+        } catch (err) {
+          console.error(err);
+          postsTableBody.innerHTML = `<tr><td colspan="5" class="px-6 py-8 text-center text-red-500"><i class="fa-solid fa-triangle-exclamation mr-2"></i>Gagal memuat berkas: ${err.message}</td></tr>`;
+        }
+      }
+
+      // Render Posts Table
+      function renderPostsTable(postsList) {
+        postsTableBody.innerHTML = '';
+        
+        if (postsList.length === 0) {
+          postsEmptyState.classList.remove('hidden');
+          return;
+        }
+
+        postsList.forEach(post => {
+          const row = document.createElement('tr');
+          row.className = 'hover:bg-slate-50 transition border-b border-blogger-border';
+          
+          const label = post.category || 'Lain-lain';
+          const badgeClass = post.type === 'kuis' ? 'bg-orange-50 text-orange-600 border border-orange-200' : 'bg-sky-50 text-sky-600 border border-sky-200';
+          const typeLabel = post.type === 'kuis' ? 'LASO/Kuis' : 'Materi';
+
+          row.innerHTML = `
+            <td class="px-6 py-4 font-semibold text-slate-800 max-w-sm truncate" title="${post.title}">${post.title}</td>
+            <td class="px-6 py-4 text-xs">
+              <span class="px-2.5 py-1 rounded-full font-bold uppercase tracking-wide ${badgeClass}">${typeLabel}</span>
+            </td>
+            <td class="px-6 py-4 text-xs font-semibold text-slate-500">${label}</td>
+            <td class="px-6 py-4 text-xs text-slate-400">${post.date || '-'}</td>
+            <td class="px-6 py-4 text-center">
+              <div class="flex items-center justify-center gap-3">
+                <button class="btn-edit text-slate-500 hover:text-blogger-orange transition" title="Edit Postingan">
+                  <i class="fa-regular fa-pen-to-square text-lg"></i>
+                </button>
+                <button class="btn-delete text-slate-500 hover:text-red-600 transition" title="Hapus">
+                  <i class="fa-regular fa-trash-can text-lg"></i>
+                </button>
+              </div>
+            </td>
+          `;
+
+          // Edit Handler
+          row.querySelector('.btn-edit').addEventListener('click', () => editPost(post));
+          
+          // Delete Handler
+          row.querySelector('.btn-delete').addEventListener('click', async () => {
+            if (confirm(`Apakah Anda yakin ingin menghapus postingan "${post.title}"?\nTindakan ini akan menghapus berkas data JSON secara permanen.`)) {
+              try {
+                await postsDirHandle.removeEntry(post._filename);
+                loadPosts();
+              } catch (err) {
+                alert('Gagal menghapus file: ' + err.message);
+              }
+            }
+          });
+
+          postsTableBody.appendChild(row);
+        });
+      }
+
+      // Filter Search
+      searchPostsInput.addEventListener('input', (e) => {
+        const val = e.target.value.toLowerCase();
+        const filtered = allPosts.filter(p => 
+          p.title.toLowerCase().includes(val) || 
+          (p.category || '').toLowerCase().includes(val) ||
+          p.id.toLowerCase().includes(val)
+        );
+        renderPostsTable(filtered);
+      });
+
+      btnRefresh.addEventListener('click', loadPosts);
+
+      // ==================== EDITOR CONTROLLERS ====================
+      
+      // Generate ID slug from title
+      function slugify(text) {
+        return text.toString().toLowerCase().trim()
+          .replace(/\s+/g, '-')
+          .replace(/[^\w\-]+/g, '')
+          .replace(/\-\-+/g, '-')
+          .replace(/^-+/, '')
+          .replace(/-+$/, '');
+      }
+
+      editorTitleInput.addEventListener('input', (e) => {
+        if (permalinkAuto.checked) {
+          const slug = slugify(e.target.value);
+          editorCustomPermalink.value = slug;
+          updatePermalinkPreview(slug);
+        }
+      });
+
+      function updatePermalinkPreview(slug) {
+        permalinkPreviewText.textContent = `/blog/${slug || 'tautan-post'}.html`;
+      }
+
+      permalinkAuto.addEventListener('change', () => {
+        editorCustomPermalink.disabled = true;
+        const slug = slugify(editorTitleInput.value);
+        editorCustomPermalink.value = slug;
+        updatePermalinkPreview(slug);
+      });
+
+      permalinkCustom.addEventListener('change', () => {
+        editorCustomPermalink.disabled = false;
+        editorCustomPermalink.focus();
+      });
+
+      editorCustomPermalink.addEventListener('input', (e) => {
+        const slug = slugify(e.target.value);
+        e.target.value = slug;
+        updatePermalinkPreview(slug);
+      });
+
+      // Accordion Dynamic Section Form Builders for MATERI
+      function addSectionElement(id = '', title = '', content = '') {
+        const sectionDiv = document.createElement('div');
+        sectionDiv.className = 'section-item border border-slate-200 rounded-lg p-4 bg-white shadow-2xs space-y-3 relative group';
+        
+        sectionDiv.innerHTML = `
+          <button class="btn-remove-section absolute top-4 right-4 text-slate-300 hover:text-red-500 transition" title="Hapus Bagian">
+            <i class="fa-regular fa-trash-can text-lg"></i>
+          </button>
+          
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label class="block text-3xs font-bold text-slate-400 uppercase tracking-wider mb-1">Judul Bagian</label>
+              <input type="text" class="section-title w-full p-2 border border-slate-300 rounded text-xs focus:outline-none focus:border-blogger-orange" placeholder="contoh: Pengertian Teorema Pythagoras" value="${title}" />
+            </div>
+            <div>
+              <label class="block text-3xs font-bold text-slate-400 uppercase tracking-wider mb-1">ID Bagian (TOC / Anchor)</label>
+              <input type="text" class="section-id w-full p-2 border border-slate-300 rounded text-xs focus:outline-none focus:border-blogger-orange font-mono" placeholder="contoh: pengertian-pythagoras" value="${id}" />
+            </div>
+          </div>
+          
+          <div>
+            <label class="block text-3xs font-bold text-slate-400 uppercase tracking-wider mb-1 font-semibold">Isi Konten (HTML / Markdown)</label>
+            <textarea class="section-content w-full p-3 border border-slate-300 rounded text-xs focus:outline-none focus:border-blogger-orange font-mono" rows="8" placeholder="Tulis isi ringkasan bagian ini... (Bisa HTML atau Markdown)"></textarea>
+          </div>
+        `;
+
+        // Load content carefully
+        sectionDiv.querySelector('.section-content').value = content;
+
+        // Auto ID sync
+        const titleInput = sectionDiv.querySelector('.section-title');
+        const idInput = sectionDiv.querySelector('.section-id');
+        titleInput.addEventListener('input', (e) => {
+          if (!idInput.value || idInput.value === slugify(title)) {
+            idInput.value = slugify(e.target.value);
+          }
+        });
+
+        // Delete Handler
+        sectionDiv.querySelector('.btn-remove-section').addEventListener('click', () => {
+          if (confirm('Apakah Anda yakin ingin menghapus bagian ini?')) {
+            sectionDiv.remove();
+          }
+        });
+
+        materiSectionsContainer.appendChild(sectionDiv);
+      }
+
+      btnAddSection.addEventListener('click', () => addSectionElement());
+
+      // Toggle editor type views based on sidebar selector
+      editorMetaType.addEventListener('change', (e) => {
+        if (e.target.value === 'kuis') {
+          editorMateriView.classList.add('hidden');
+          editorKuisView.classList.remove('hidden');
+        } else {
+          editorMateriView.classList.remove('hidden');
+          editorKuisView.classList.add('hidden');
+        }
+      });
+
+      // JSON utilities for KUIS textareas
+      btnFormatJson.addEventListener('click', () => {
+        try {
+          const raw = editorKuisJson.value.trim();
+          if (raw === '') return;
+          const parsed = JSON.parse(raw);
+          editorKuisJson.value = JSON.stringify(parsed, null, 2);
+        } catch (e) {
+          alert('JSON tidak valid. Periksa tanda koma, kurung, dan tanda kutip Anda.\n\nError: ' + e.message);
+        }
+      });
+
+      btnValidateJson.addEventListener('click', () => {
+        try {
+          const raw = editorKuisJson.value.trim();
+          if (raw === '') {
+            alert('JSON kosong.');
+            return;
+          }
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) {
+            alert('JSON harus berupa Array dari pertanyaan kuis (diawali [ dan diakhiri ] ).');
+            return;
+          }
+          let valid = true;
+          parsed.forEach((q, idx) => {
+            if (!q.question || !q.options || !Array.isArray(q.options) || q.options.length !== 4 || !q.answer) {
+              valid = false;
+              alert(`Pertanyaan ke-${idx+1} formatnya salah. Harus memiliki "question", "options" (4 pilihan), dan "answer".`);
+            }
+          });
+          if (valid) {
+            alert('Selamat! Format JSON pertanyaan Kuis valid dan siap disimpan.');
+          }
+        } catch (e) {
+          alert('JSON tidak valid.\n\nError: ' + e.message);
+        }
+      });
+
+      // TAB CONTROLLERS (Tulis vs Live Preview)
+      tabWrite.addEventListener('click', () => {
+        tabWrite.className = 'border-b-2 border-blogger-orange text-blogger-orange font-semibold py-2.5 px-6 text-sm';
+        tabPreview.className = 'border-b-2 border-transparent text-slate-500 hover:text-slate-800 py-2.5 px-6 text-sm';
+        editorWriteContainer.classList.remove('hidden');
+        editorPreviewContainer.classList.add('hidden');
+      });
+
+      tabPreview.addEventListener('click', () => {
+        tabWrite.className = 'border-b-2 border-transparent text-slate-500 hover:text-slate-800 py-2.5 px-6 text-sm';
+        tabPreview.className = 'border-b-2 border-blogger-orange text-blogger-orange font-semibold py-2.5 px-6 text-sm';
+        editorWriteContainer.classList.add('hidden');
+        editorPreviewContainer.classList.remove('hidden');
+        renderLivePreview();
+      });
+
+      btnEditorPreviewToggle.addEventListener('click', () => {
+        if (editorPreviewContainer.classList.contains('hidden')) {
+          tabPreview.click();
+        } else {
+          tabWrite.click();
+        }
+      });
+
+      // Render Live Preview (mimics LBB Immanuel blog layout)
+      function renderLivePreview() {
+        const title = editorTitleInput.value || 'Tanpa Judul';
+        const author = editorMetaAuthor.value || 'Tim Akademik LBB';
+        const date = editorMetaDate.value || 'Hari Ini';
+        const category = editorLabel.value || 'Lain-lain';
+        const type = editorMetaType.value;
+        const readTime = editorMetaReadtime.value || '';
+        const image = editorMetaImage.value;
+        
+        let headerHtml = `
+          <div style="border-bottom: 1px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 2rem;">
+            <h1 style="font-size: 2.25rem; font-weight: 800; color: #0c4a6e; line-height: 1.25; margin-bottom: 1rem;">${title}</h1>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; color: #475569;">
+              <span><i class="fa-regular fa-calendar"></i> ${date}</span>
+              <span><i class="fa-regular fa-user"></i> ${author}</span>
+              <span><i class="fa-regular fa-folder-open"></i> ${category}</span>
+              ${readTime ? `<span><i class="fa-regular fa-clock"></i> ${readTime}</span>` : ''}
+            </div>
+          </div>
+        `;
+
+        let coverImageHtml = image ? `
+          <div style="width:100%; aspect-ratio:16/9; border-radius:12px; overflow:hidden; margin-bottom: 2rem; box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);">
+            <img src="${image}" alt="${title}" style="width:100%; height:100%; object-fit:cover;" />
+          </div>
+        ` : '';
+
+        let contentHtml = '';
+
+        if (type === 'materi') {
+          // Render sections
+          const sectionDivs = materiSectionsContainer.querySelectorAll('.section-item');
+          if (sectionDivs.length === 0) {
+            contentHtml = '<p class="text-slate-400 italic">Belum ada bagian materi. Klik "Tambah Bagian" di tab Tulis.</p>';
+          } else {
+            sectionDivs.forEach((sec, idx) => {
+              const secTitle = sec.querySelector('.section-title').value || `Bagian ${idx + 1}`;
+              const secId = sec.querySelector('.section-id').value;
+              const rawContent = sec.querySelector('.section-content').value;
+              
+              // Render Markdown/HTML
+              const renderedContent = window.marked ? window.marked.parse(rawContent) : rawContent;
+
+              contentHtml += `
+                <section id="${secId}" style="margin-bottom: 2.5rem;">
+                  <h2 style="font-size: 1.5rem; font-weight: 700; color: #0c4a6e; border-bottom: 2px solid #e0f2fe; padding-bottom: 0.5rem; margin-bottom: 1rem;">${secTitle}</h2>
+                  <div class="prose max-w-none text-slate-700 leading-relaxed space-y-4">${renderedContent}</div>
+                </section>
+              `;
+            });
+
+            // Bibliography preview
+            const biblio = editorMateriBiblio.value.trim();
+            if (biblio) {
+              contentHtml += `
+                <div style="background-color: #f8fafc; border-left: 4px solid #64748b; padding: 1.25rem; border-radius: 4px; margin-top: 3rem;">
+                  <h4 style="font-weight: 700; color: #0c4a6e; margin-top: 0; margin-bottom: 0.5rem;">Daftar Pustaka</h4>
+                  <p style="font-size: 0.9rem; color: #475569; font-style: italic; margin: 0;">${biblio}</p>
+                </div>
+              `;
+            }
+          }
+        } else if (type === 'kuis') {
+          // Render Quiz
+          try {
+            const raw = editorKuisJson.value.trim();
+            if (raw === '') {
+              contentHtml = '<p class="text-slate-400 italic">Belum ada pertanyaan. Paste kuis JSON di tab Tulis.</p>';
+            } else {
+              const parsed = JSON.parse(raw);
+              parsed.forEach((q, idx) => {
+                let optionsHtml = '';
+                const letters = ['A', 'B', 'C', 'D'];
+                q.options.forEach((opt, oIdx) => {
+                  const activeClass = q.answer === letters[oIdx].toLowerCase() ? 'border-blogger-orange bg-orange-50 font-semibold' : 'border-slate-200';
+                  optionsHtml += `
+                    <div style="padding: 10px 14px; border: 1px solid; border-radius: 6px; display: flex; align-items: center; gap: 10px;" class="${activeClass}">
+                      <span style="font-weight: 800; color: var(--blogger-orange);">${letters[oIdx]}.</span>
+                      <span>${opt}</span>
+                    </div>
+                  `;
+                });
+
+                contentHtml += `
+                  <div style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; background: white;">
+                    <p style="font-weight: 700; color: #0c4a6e; margin-top: 0; margin-bottom: 1rem;">${idx + 1}. ${q.question}</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                      ${optionsHtml}
+                    </div>
+                  </div>
+                `;
+              });
+            }
+          } catch (e) {
+            contentHtml = `<p class="text-red-500 font-bold"><i class="fa-solid fa-circle-exclamation mr-2"></i>Format JSON pertanyaan tidak valid, tidak bisa menampilkan preview.</p>`;
+          }
+        }
+
+        editorPreviewContainer.innerHTML = headerHtml + coverImageHtml + contentHtml;
+      }
+
+      // CREATE A NEW POST FORM STATE
+      btnNewPostSidebar.addEventListener('click', () => {
+        currentEditingPostFile = null;
+        currentEditingPostData = null;
+        
+        // Reset Inputs to defaults
+        editorTitleInput.value = '';
+        editorLabel.value = '';
+        editorSeoDesc.value = '';
+        
+        editorMetaType.value = 'materi';
+        editorMetaType.dispatchEvent(new Event('change'));
+        
+        editorMetaAuthor.value = 'Tim Akademik LBB Immanuel';
+        
+        const now = new Date();
+        const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        editorMetaDate.value = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+        
+        editorMetaReadtime.value = '8 Menit Membaca';
+        editorMetaImage.value = '';
+        editorMetaIcon.value = 'fa-book-open';
+        editorMetaFeatured.checked = false;
+        editorMetaTrending.checked = false;
+        
+        permalinkAuto.checked = true;
+        permalinkAuto.dispatchEvent(new Event('change'));
+        editorCustomPermalink.value = '';
+        updatePermalinkPreview('');
+        
+        materiSectionsContainer.innerHTML = '';
+        addSectionElement('', '', ''); // start with 1 section
+        editorMateriBiblio.value = '';
+        
+        editorKuisJson.value = '';
+        
+        // Open Editor
+        tabWrite.click();
+        switchView('editor');
+      });
+
+      // BACK TO DASHBOARD
+      btnEditorBack.addEventListener('click', () => {
+        if (confirm('Apakah Anda yakin ingin kembali? Perubahan yang belum disimpan akan hilang.')) {
+          switchView('dashboard');
+        }
+      });
+
+      // EDIT EXISTING POST FORM LOAD
+      function editPost(post) {
+        currentEditingPostFile = post._filename;
+        currentEditingPostData = post;
+        
+        editorTitleInput.value = post.title || '';
+        editorLabel.value = post.category || '';
+        editorSeoDesc.value = post.description || '';
+        
+        editorMetaType.value = post.type || 'materi';
+        editorMetaType.dispatchEvent(new Event('change'));
+        
+        editorMetaAuthor.value = post.author || '';
+        editorMetaDate.value = post.date || '';
+        editorMetaReadtime.value = post.readTime || '';
+        editorMetaImage.value = post.image || '';
+        editorMetaIcon.value = post.icon || 'fa-book-open';
+        editorMetaFeatured.checked = post.featured === true || post.featured === 'true';
+        editorMetaTrending.checked = post.trending === true || post.trending === 'true';
+        
+        // Permalink Custom vs Auto
+        permalinkCustom.checked = true;
+        permalinkCustom.dispatchEvent(new Event('change'));
+        editorCustomPermalink.value = post.id || '';
+        updatePermalinkPreview(post.id);
+        
+        // Sections
+        materiSectionsContainer.innerHTML = '';
+        if (post.sections && Array.isArray(post.sections)) {
+          post.sections.forEach(sec => {
+            addSectionElement(sec.id, sec.title, sec.content);
+          });
+        }
+        if (materiSectionsContainer.children.length === 0) {
+          addSectionElement('', '', '');
+        }
+        editorMateriBiblio.value = post.bibliography || '';
+        
+        // Questions
+        if (post.questions && Array.isArray(post.questions)) {
+          editorKuisJson.value = JSON.stringify(post.questions, null, 2);
+        } else {
+          editorKuisJson.value = '';
+        }
+        
+        // Open Editor
+        tabWrite.click();
+        switchView('editor');
+      }
+
+      // SAVE POST TO LOCAL DISK FILE
+      async function savePost() {
+        if (!postsDirHandle) return;
+
+        const title = editorTitleInput.value.trim();
+        if (title === '') {
+          alert('Judul postingan tidak boleh kosong.');
+          return;
+        }
+
+        const permalink = editorCustomPermalink.value.trim();
+        if (permalink === '') {
+          alert('Tautan permanen (permalink ID) tidak boleh kosong.');
+          return;
+        }
+
+        const type = editorMetaType.value;
+        const category = editorLabel.value.trim();
+        const description = editorSeoDesc.value.trim();
+        const readTime = editorMetaReadtime.value.trim();
+        const date = editorMetaDate.value.trim();
+        const author = editorMetaAuthor.value.trim();
+        const image = editorMetaImage.value.trim();
+        const icon = editorMetaIcon.value.trim();
+        const featured = editorMetaFeatured.checked;
+        const trending = editorMetaTrending.checked;
+
+        // Compile payload
+        const payload = {
+          id: permalink,
+          title,
+          category,
+          readTime,
+          jenis: type === 'kuis' ? 'Latihan Soal' : 'Materi',
+          type,
+          date,
+          author,
+          description,
+          image,
+          icon,
+          featured,
+          trending
+        };
+
+        if (type === 'materi') {
+          const sections = [];
+          const toc = [];
+          const sectionDivs = materiSectionsContainer.querySelectorAll('.section-item');
+          
+          let hasEmptySection = false;
+          sectionDivs.forEach((sec, idx) => {
+            const secTitle = sec.querySelector('.section-title').value.trim();
+            const secId = sec.querySelector('.section-id').value.trim();
+            const secContent = sec.querySelector('.section-content').value.trim();
+            
+            if (secTitle === '' || secId === '') {
+              hasEmptySection = true;
+            }
+
+            sections.push({
+              id: secId,
+              title: secTitle,
+              content: secContent
+            });
+
+            toc.push({
+              id: secId,
+              title: secTitle
+            });
+          });
+
+          if (hasEmptySection) {
+            alert('Judul bagian atau ID bagian materi tidak boleh ada yang kosong.');
+            return;
+          }
+
+          payload.sections = sections;
+          payload.toc = toc;
+          payload.bibliography = editorMateriBiblio.value.trim();
+          payload.questions = []; // empty
+        } else if (type === 'kuis') {
+          const rawQuestions = editorKuisJson.value.trim();
+          if (rawQuestions === '') {
+            alert('Daftar pertanyaan kuis tidak boleh kosong.');
+            return;
+          }
+          try {
+            const parsed = JSON.parse(rawQuestions);
+            if (!Array.isArray(parsed)) {
+              alert('Daftar pertanyaan harus berupa format JSON Array (diawali [ ).');
+              return;
+            }
+            payload.questions = parsed;
+          } catch (e) {
+            alert('Gagal menyimpan. Format JSON kuis tidak valid. Klik tombol "Validasi" untuk mencari error.\n\nError: ' + e.message);
+            return;
+          }
+          payload.sections = [];
+          payload.toc = [];
+          payload.bibliography = '';
+        }
+
+        try {
+          const targetFilename = `${permalink}.json`;
+          
+          // Delete old file if the permalink (filename) has changed
+          if (currentEditingPostFile && currentEditingPostFile !== targetFilename) {
+            if (confirm(`Anda merubah permalink khusus. File lama "${currentEditingPostFile}" akan dihapus dan diganti menjadi "${targetFilename}". Lanjutkan?`)) {
+              await postsDirHandle.removeEntry(currentEditingPostFile);
+            } else {
+              return;
+            }
+          }
+
+          // Create / Open file handle
+          const fileHandle = await postsDirHandle.getFileHandle(targetFilename, { create: true });
+          const writable = await fileHandle.createWritable();
+          await writable.write(JSON.stringify(payload, null, 2));
+          await writable.close();
+
+          alert('Postingan berhasil disimpan ke direktori lokal!');
+          currentEditingPostFile = targetFilename;
+          switchView('dashboard');
+          
+        } catch (err) {
+          console.error(err);
+          alert('Gagal menyimpan file: ' + err.message);
+        }
+      }
+
+      btnEditorSave.addEventListener('click', savePost);
+
+    });
+  </script>
+</body>
+</html>
